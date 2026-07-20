@@ -1,0 +1,391 @@
+{
+  "updated": "2026-07-20",
+  "methodology_ko": "Hermes 에이전트가 매일 오전 9시 X(Twitter)를 순회하며 화제성 기준으로 그날의 AI 이슈 Top 5를 선정합니다. (현재는 더미 데이터)",
+  "days": [
+    {
+      "date": "2026-07-20",
+      "items": [
+        {
+          "rank": 1,
+          "title_ko": "노바루프, 멀티모달 모델 ‘오리온 V2’ 공개",
+          "title_en": "NovaLoop Unveils Orion V2 Multimodal Model",
+          "summary_ko": "가상 AI 기업 노바루프가 영상과 음성을 실시간으로 함께 처리하는 오리온 V2를 공개하고 제한형 체험판을 열었다.",
+          "category": "모델 출시",
+          "x_buzz_ko": "10분짜리 영상을 한 번에 요약하는 데모와 예상보다 작은 모델 크기가 동시에 주목받았다.",
+          "x_links": ["https://x.com/example/status/2026072001"],
+          "recurring_of": null
+        },
+        {
+          "rank": 2,
+          "title_ko": "픽셀포지, 2B 비전 에이전트 가중치 전면 개방",
+          "title_en": "PixelForge Opens 2B Vision Agent Weights",
+          "summary_ko": "픽셀포지가 화면 조작에 특화된 소형 비전 에이전트와 학습 레시피를 허용적 라이선스로 공개했다.",
+          "category": "오픈소스",
+          "x_buzz_ko": "노트북에서도 UI 자동화 데모가 돌아간다는 재현 영상이 잇따라 공유됐다.",
+          "x_links": ["https://x.com/example/status/2026072002"],
+          "recurring_of": null
+        },
+        {
+          "rank": 3,
+          "title_ko": "도시 소음으로 로봇 위치를 찾는 ‘에코내브’ 연구",
+          "title_en": "EchoNav Locates Robots Through Urban Sound",
+          "summary_ko": "웨이브프런트 연구진이 시각 센서 없이 주변 소리의 반사만으로 실내 로봇 위치를 추정하는 가상 연구 결과를 발표했다.",
+          "category": "연구",
+          "x_buzz_ko": "카메라가 가려진 복도에서도 로봇이 이동하는 짧은 실험 영상이 호기심을 모았다.",
+          "x_links": ["https://x.com/example/status/2026072003"],
+          "recurring_of": null
+        },
+        {
+          "rank": 4,
+          "title_ko": "교실형 AI 튜터 가이드, 데이터 보관 조항 보강",
+          "title_en": "Classroom AI Tutor Guide Adds Data Retention Rules",
+          "summary_ko": "교육기술 협의체가 시범 가이드에 학생 대화 기록의 30일 내 삭제와 보호자 열람 절차를 추가했다.",
+          "category": "정책/규제",
+          "x_buzz_ko": "초안 공개 뒤 이어진 교사와 보호자 의견이 실제 문구에 반영됐다는 평가가 많았다.",
+          "x_links": ["https://x.com/example/status/2026072004"],
+          "recurring_of": "2026-07-17"
+        },
+        {
+          "rank": 5,
+          "title_ko": "클라우드나인, 남는 GPU 시간을 거래하는 추론 장터 발표",
+          "title_en": "CloudNine Announces Spare GPU Inference Exchange",
+          "summary_ko": "가상 클라우드 업체 클라우드나인이 기업 간 유휴 GPU 시간을 시간 단위로 교환하는 베타 서비스를 발표했다.",
+          "category": "기업/산업",
+          "x_buzz_ko": "중소 팀의 추론 비용을 낮출 수 있다는 기대와 품질 보증 우려가 맞붙었다.",
+          "x_links": ["https://x.com/example/status/2026072005"],
+          "recurring_of": null
+        }
+      ]
+    },
+    {
+      "date": "2026-07-19",
+      "items": [
+        {
+          "rank": 1,
+          "title_ko": "가상도시, 공공 AI 에이전트 표시 의무안 예고",
+          "title_en": "Virtual City Proposes Labels for Public AI Agents",
+          "summary_ko": "가상의 해안도시 세온시가 민원 채팅과 안내 전화에 AI 사용 여부를 즉시 알리는 조례안을 예고했다.",
+          "category": "정책/규제",
+          "x_buzz_ko": "통화 시작 3초 안에 AI임을 알려야 한다는 구체적 기준이 논쟁을 불렀다.",
+          "x_links": ["https://x.com/example/status/2026071901"],
+          "recurring_of": null
+        },
+        {
+          "rank": 2,
+          "title_ko": "테라핀AI, 감정 강도 조절 음성 모델 ‘리브’ 출시",
+          "title_en": "Terrapin AI Launches Controllable Voice Model Reeve",
+          "summary_ko": "테라핀AI가 문장별 감정 강도와 말하기 속도를 슬라이더로 조절하는 합성 음성 모델을 공개했다.",
+          "category": "모델 출시",
+          "x_buzz_ko": "같은 문장을 여섯 가지 감정으로 읽는 비교 클립이 밈처럼 확산됐다.",
+          "x_links": ["https://x.com/example/status/2026071902"],
+          "recurring_of": null
+        },
+        {
+          "rank": 3,
+          "title_ko": "교실형 AI 튜터 가이드에 보호자 의견 1만 건",
+          "title_en": "Classroom AI Tutor Guide Draws 10,000 Parent Comments",
+          "summary_ko": "교육기술 협의체의 가상 시범 가이드 공개 이틀 만에 데이터 보관과 교사 통제권을 묻는 의견이 집중됐다.",
+          "category": "정책/규제",
+          "x_buzz_ko": "학습 도움은 원하지만 대화 기록은 남기지 말자는 보호자 제안이 널리 인용됐다.",
+          "x_links": ["https://x.com/example/status/2026071903"],
+          "recurring_of": "2026-07-17"
+        },
+        {
+          "rank": 4,
+          "title_ko": "AI 제작 영화 예고편의 가상 심사 수상 취소 논쟁",
+          "title_en": "Debate Follows Fictional AI Trailer Award Withdrawal",
+          "summary_ko": "가상 단편영화제에서 생성형 AI 사용 표기가 누락된 예고편의 디자인상이 취소되며 창작 기준 논쟁이 번졌다.",
+          "category": "논란/사건",
+          "x_buzz_ko": "도구 사용과 저자성 중 무엇을 먼저 밝혀야 하는지를 두고 창작자 스레드가 이어졌다.",
+          "x_links": ["https://x.com/example/status/2026071904"],
+          "recurring_of": null
+        },
+        {
+          "rank": 5,
+          "title_ko": "긴 대화를 1% 토큰으로 압축하는 ‘메모리 폴딩’ 제안",
+          "title_en": "Memory Folding Compresses Long Dialogues to One Percent",
+          "summary_ko": "모자이크랩 연구진이 대화의 결정과 근거만 계층형 토큰으로 남기는 가상의 장기 기억 기법을 제안했다.",
+          "category": "연구",
+          "x_buzz_ko": "압축률보다도 잊어야 할 정보를 모델이 스스로 고른다는 점이 토론을 일으켰다.",
+          "x_links": ["https://x.com/example/status/2026071905"],
+          "recurring_of": null
+        }
+      ]
+    },
+    {
+      "date": "2026-07-18",
+      "items": [
+        {
+          "rank": 1,
+          "title_ko": "샌드글라스, 브라우저 분산 추론 도구 공개",
+          "title_en": "Sandglass Releases Browser-Based Distributed Inference",
+          "summary_ko": "오픈소스 팀 샌드글라스가 여러 브라우저 탭의 연산 자원을 묶어 소형 모델을 실행하는 실험 도구를 공개했다.",
+          "category": "오픈소스",
+          "x_buzz_ko": "오래된 노트북 세 대로 모델을 구동한 커뮤니티 인증 영상이 빠르게 퍼졌다.",
+          "x_links": ["https://x.com/example/status/2026071801"],
+          "recurring_of": null
+        },
+        {
+          "rank": 2,
+          "title_ko": "교실형 AI 튜터 가이드 시범학교 12곳 참여",
+          "title_en": "Twelve Pilot Schools Join Classroom AI Tutor Guide",
+          "summary_ko": "전날 공개된 가상 가이드의 첫 검증에 12개 시범학교가 참여해 교사 승인형 답변 절차를 시험하기로 했다.",
+          "category": "정책/규제",
+          "x_buzz_ko": "AI 답변을 학생에게 보이기 전 교사가 확인하는 2단계 화면이 현실적인지 논쟁이 붙었다.",
+          "x_links": ["https://x.com/example/status/2026071802"],
+          "recurring_of": "2026-07-17"
+        },
+        {
+          "rank": 3,
+          "title_ko": "모자이크칩, 저전력 추론 반도체 장기 공급 계약",
+          "title_en": "MosaicChip Signs Long-Term Low-Power Inference Deal",
+          "summary_ko": "가상 반도체 기업 모자이크칩이 물류 로봇 업체와 3년간 엣지 추론 칩을 공급하는 계약을 맺었다.",
+          "category": "기업/산업",
+          "x_buzz_ko": "클라우드보다 현장 추론에 투자금이 몰린다는 업계 해석이 공유됐다.",
+          "x_links": ["https://x.com/example/status/2026071803"],
+          "recurring_of": null
+        },
+        {
+          "rank": 4,
+          "title_ko": "종이학AI, 문맥 보존 번역 모델 ‘크레인 1.1’ 배포",
+          "title_en": "PaperCrane AI Ships Context-Preserving Crane 1.1",
+          "summary_ko": "종이학AI가 긴 문서의 용어집과 존댓말 일관성을 유지하는 번역 모델 업데이트를 배포했다.",
+          "category": "모델 출시",
+          "x_buzz_ko": "한국어와 일본어 경어 변환 사례를 비교하는 이용자 테스트가 화제를 모았다.",
+          "x_links": ["https://x.com/example/status/2026071804"],
+          "recurring_of": null
+        },
+        {
+          "rank": 5,
+          "title_ko": "생성 음향만 사용하는 가상 야간 라디오 축제 개막",
+          "title_en": "Fictional Night Radio Festival Opens with Generated Audio",
+          "summary_ko": "가상 온라인 축제 ‘나이트웨이브’가 AI로 만든 도시 소리와 사람의 내레이션을 결합한 24시간 방송을 시작했다.",
+          "category": "기타",
+          "x_buzz_ko": "어느 소리가 실제 녹음인지 맞히는 청취자 퀴즈가 놀이처럼 번졌다.",
+          "x_links": ["https://x.com/example/status/2026071805"],
+          "recurring_of": null
+        }
+      ]
+    },
+    {
+      "date": "2026-07-17",
+      "items": [
+        {
+          "rank": 1,
+          "title_ko": "교육기술 협의체, 교실형 AI 튜터 시범 가이드 공개",
+          "title_en": "EdTech Council Publishes Classroom AI Tutor Pilot Guide",
+          "summary_ko": "가상 교육기술 협의체가 답변 근거 표시와 교사 중단 권한을 핵심으로 한 30일 시범 가이드를 공개했다.",
+          "category": "정책/규제",
+          "x_buzz_ko": "학생이 아닌 교사가 마지막 승인권을 가진다는 원칙이 교육계 계정 사이에서 크게 회자됐다.",
+          "x_links": ["https://x.com/example/status/2026071701"],
+          "recurring_of": null
+        },
+        {
+          "rank": 2,
+          "title_ko": "가상 채용봇의 경력 공백 오판으로 공개 사과",
+          "title_en": "Fictional Hiring Bot Firm Apologizes for Career-Gap Errors",
+          "summary_ko": "채용 플랫폼 스텝브릿지가 육아 휴직을 무경력으로 분류한 가상 자동 심사 사례를 인정하고 재검토를 약속했다.",
+          "category": "논란/사건",
+          "x_buzz_ko": "지원자가 공개한 평가 사유 화면이 자동 채용의 설명 책임 논쟁으로 이어졌다.",
+          "x_links": ["https://x.com/example/status/2026071702"],
+          "recurring_of": null
+        },
+        {
+          "rank": 3,
+          "title_ko": "루멘-3 나노, 커뮤니티 어댑터 200개 돌파",
+          "title_en": "Lumen-3 Nano Community Adapters Pass 200",
+          "summary_ko": "소형 모델 루멘-3 나노 공개 이틀 만에 번역과 문서 분류용 커뮤니티 어댑터가 200개 이상 등록됐다.",
+          "category": "오픈소스",
+          "x_buzz_ko": "스마트폰에서 만든 지역어 어댑터 시연이 소형 모델의 확장성을 보여준다는 반응을 얻었다.",
+          "x_links": ["https://x.com/example/status/2026071703"],
+          "recurring_of": "2026-07-15"
+        },
+        {
+          "rank": 4,
+          "title_ko": "합성 데이터의 ‘너무 완벽한 표정’ 편향 분석",
+          "title_en": "Study Finds Overly Perfect Expressions in Synthetic Data",
+          "summary_ko": "웨이브프런트 연구진이 합성 얼굴 데이터에서 중립 표정이 과소 표현되는 가상 편향 분석을 발표했다.",
+          "category": "연구",
+          "x_buzz_ko": "웃는 얼굴 비율을 실제 데이터와 나란히 놓은 차트가 직관적이라는 평가를 받았다.",
+          "x_links": ["https://x.com/example/status/2026071704"],
+          "recurring_of": null
+        },
+        {
+          "rank": 5,
+          "title_ko": "한국수어 대화 코퍼스 ‘손빛 1.2’ 공개",
+          "title_en": "Sonbit 1.2 Korean Sign Language Corpus Released",
+          "summary_ko": "가상 비영리 프로젝트 손빛이 일상 대화 중심의 한국수어 영상·주석 코퍼스 확장판을 공개했다.",
+          "category": "오픈소스",
+          "x_buzz_ko": "데이터 제작자 보상 내역까지 함께 공개한 운영 방식이 좋은 선례로 언급됐다.",
+          "x_links": ["https://x.com/example/status/2026071705"],
+          "recurring_of": null
+        }
+      ]
+    },
+    {
+      "date": "2026-07-16",
+      "items": [
+        {
+          "rank": 1,
+          "title_ko": "루멘-3 나노, 학습 데이터 비율과 평가 가중치 공개",
+          "title_en": "Lumen-3 Nano Discloses Data Mix and Evaluation Weights",
+          "summary_ko": "루멘랩이 전날 공개한 소형 모델의 언어별 학습 비율과 자체 평가 가중치를 추가로 공개했다.",
+          "category": "연구",
+          "x_buzz_ko": "출시 다음 날 투명성 문서를 보강한 대응 속도가 개발자들 사이에서 호평받았다.",
+          "x_links": ["https://x.com/example/status/2026071601"],
+          "recurring_of": "2026-07-15"
+        },
+        {
+          "rank": 2,
+          "title_ko": "오비트웍스, 공장 점검 에이전트 실증 라인 확대",
+          "title_en": "OrbitWorks Expands Factory Inspection Agent Trial",
+          "summary_ko": "가상 자동화 업체 오비트웍스가 설비 이상을 설명하는 AI 점검 에이전트의 실증 라인을 세 곳으로 확대했다.",
+          "category": "기업/산업",
+          "x_buzz_ko": "오류를 감지하지 못했을 때 스스로 ‘모름’을 표시하는 현장 화면이 관심을 끌었다.",
+          "x_links": ["https://x.com/example/status/2026071602"],
+          "recurring_of": null
+        },
+        {
+          "rank": 3,
+          "title_ko": "브리즈AI, 1초 음성으로 화자 톤을 잡는 ‘브리즈-1’ 공개",
+          "title_en": "Breeze AI Introduces One-Second Voice Model Breeze-1",
+          "summary_ko": "브리즈AI가 1초 분량의 예시 음성에서 말투를 추출하는 가상 음성 모델을 안전 필터와 함께 공개했다.",
+          "category": "모델 출시",
+          "x_buzz_ko": "짧은 입력 성능보다 유명인 음성 차단 필터의 실제 작동 여부에 관심이 쏠렸다.",
+          "x_links": ["https://x.com/example/status/2026071603"],
+          "recurring_of": null
+        },
+        {
+          "rank": 4,
+          "title_ko": "공공 AI 조달용 ‘중단 버튼’ 체크리스트 제안",
+          "title_en": "Kill-Switch Checklist Proposed for Public AI Procurement",
+          "summary_ko": "가상 디지털행정 포럼이 담당자가 자동 결정을 즉시 멈출 수 있는지를 조달 심사에 포함하자고 제안했다.",
+          "category": "정책/규제",
+          "x_buzz_ko": "성능 지표보다 실제 중단 절차를 먼저 묻는 열두 개 문항이 실무적이라는 반응을 얻었다.",
+          "x_links": ["https://x.com/example/status/2026071604"],
+          "recurring_of": null
+        },
+        {
+          "rank": 5,
+          "title_ko": "미러벤치, 오염 의심 문항 제외한 순위표 재공개",
+          "title_en": "MirrorBench Republishes Rankings Without Suspect Items",
+          "summary_ko": "미러벤치 운영진이 독립 검토 중인 84개 문항을 제외하고 가상 리더보드를 다시 계산해 공개했다.",
+          "category": "논란/사건",
+          "x_buzz_ko": "상위 모델 순위가 크게 바뀌면서 벤치마크 한 개에 의존한 홍보 관행이 비판받았다.",
+          "x_links": ["https://x.com/example/status/2026071605"],
+          "recurring_of": "2026-07-14"
+        }
+      ]
+    },
+    {
+      "date": "2026-07-15",
+      "items": [
+        {
+          "rank": 1,
+          "title_ko": "소형 모델 16개가 토론해 답을 고르는 ‘틴스웜’ 연구",
+          "title_en": "TinySwarm Lets Sixteen Small Models Debate Answers",
+          "summary_ko": "페블 연구소가 초소형 모델 여러 개의 짧은 토론으로 단일 대형 모델에 근접하는 가상 실험 결과를 발표했다.",
+          "category": "연구",
+          "x_buzz_ko": "모델들이 서로의 오류를 지적하는 로그가 사람의 단체 채팅처럼 보여 화제가 됐다.",
+          "x_links": ["https://x.com/example/status/2026071501"],
+          "recurring_of": null
+        },
+        {
+          "rank": 2,
+          "title_ko": "루멘랩, 온디바이스 모델 ‘루멘-3 나노’ 출시",
+          "title_en": "Lumen Lab Launches On-Device Lumen-3 Nano",
+          "summary_ko": "가상 연구팀 루멘랩이 3GB 메모리에서 동작하는 다국어 소형 모델과 기본 가중치를 공개했다.",
+          "category": "모델 출시",
+          "x_buzz_ko": "비행기 모드 스마트폰에서 한국어 문서를 요약하는 데모가 개발자들의 관심을 모았다.",
+          "x_links": ["https://x.com/example/status/2026071502"],
+          "recurring_of": null
+        },
+        {
+          "rank": 3,
+          "title_ko": "한빛-RAG, 한국어 표 검색 파서 오픈소스화",
+          "title_en": "Hanbit-RAG Open-Sources Korean Table Parser",
+          "summary_ko": "한빛-RAG 프로젝트가 병합 셀과 세로쓰기를 처리하는 한국어 문서 표 파서를 공개했다.",
+          "category": "오픈소스",
+          "x_buzz_ko": "복잡한 공공 문서 표가 한 번에 구조화되는 전후 비교가 실무자 계정에서 공유됐다.",
+          "x_links": ["https://x.com/example/status/2026071503"],
+          "recurring_of": null
+        },
+        {
+          "rank": 4,
+          "title_ko": "미러벤치, 데이터 오염 의혹 독립 감사 착수",
+          "title_en": "MirrorBench Starts Independent Audit Over Contamination Claims",
+          "summary_ko": "가상 벤치마크 미러벤치가 전날 제기된 문항 유출 의혹을 확인하기 위해 외부 연구자 세 명의 감사를 시작했다.",
+          "category": "논란/사건",
+          "x_buzz_ko": "운영진이 문제 문항 해시를 공개하면서 커뮤니티 검증 스레드가 빠르게 늘었다.",
+          "x_links": ["https://x.com/example/status/2026071504"],
+          "recurring_of": "2026-07-14"
+        },
+        {
+          "rank": 5,
+          "title_ko": "독립 AI 진 ‘기계의 여백’ 창간호 무료 배포",
+          "title_en": "Independent AI Zine Machine Margins Debuts",
+          "summary_ko": "가상의 창작자 모임이 생성 도구와 수작업의 경계를 다룬 디지털 진 창간호를 무료로 공개했다.",
+          "category": "기타",
+          "x_buzz_ko": "모델 오류 이미지를 그대로 편집 디자인에 사용한 지면이 독특하다는 반응을 얻었다.",
+          "x_links": ["https://x.com/example/status/2026071505"],
+          "recurring_of": null
+        }
+      ]
+    },
+    {
+      "date": "2026-07-14",
+      "items": [
+        {
+          "rank": 1,
+          "title_ko": "가상 평가셋 ‘미러벤치’ 문항 유출 의혹 확산",
+          "title_en": "Fictional MirrorBench Faces Dataset Leakage Claims",
+          "summary_ko": "한 연구자가 가상 AI 평가셋 미러벤치의 일부 문항이 공개 학습 자료와 겹친다는 분석을 제기했다.",
+          "category": "논란/사건",
+          "x_buzz_ko": "상위권 모델의 점수를 다시 계산한 비공식 표가 공유되며 벤치마크 신뢰 논쟁이 커졌다.",
+          "x_links": ["https://x.com/example/status/2026071401"],
+          "recurring_of": null
+        },
+        {
+          "rank": 2,
+          "title_ko": "아스테리아, 코딩 모델 ‘코드 9B’ 베타 공개",
+          "title_en": "Asteria Releases Code 9B Beta",
+          "summary_ko": "가상 AI 스튜디오 아스테리아가 저장소 단위 수정에 특화된 90억 파라미터 코딩 모델을 베타로 공개했다.",
+          "category": "모델 출시",
+          "x_buzz_ko": "수정한 줄마다 근거를 붙이는 데모가 코드 리뷰 도구의 새 방향으로 주목받았다.",
+          "x_links": ["https://x.com/example/status/2026071402"],
+          "recurring_of": null
+        },
+        {
+          "rank": 3,
+          "title_ko": "코발트엣지, 폐열 재활용 AI 데이터센터 계획 발표",
+          "title_en": "CobaltEdge Plans Waste-Heat Reuse AI Data Center",
+          "summary_ko": "가상 인프라 기업 코발트엣지가 추론 서버의 폐열을 인근 온실에 공급하는 소형 데이터센터 계획을 발표했다.",
+          "category": "기업/산업",
+          "x_buzz_ko": "에너지 절감 추정치보다 실제 온실 배관을 그린 단면도가 더 큰 관심을 받았다.",
+          "x_links": ["https://x.com/example/status/2026071403"],
+          "recurring_of": null
+        },
+        {
+          "rank": 4,
+          "title_ko": "지방정부 AI 답변 라벨링 샌드박스 시작",
+          "title_en": "Local Governments Start AI Answer Labeling Sandbox",
+          "summary_ko": "가상 지방정부 네 곳이 민원 답변에서 AI 초안과 사람 수정 부분을 구분 표시하는 6주 실험을 시작했다.",
+          "category": "정책/규제",
+          "x_buzz_ko": "문장마다 다른 라벨을 붙인 복잡한 예시 화면이 과도한 표시인지 논쟁을 불렀다.",
+          "x_links": ["https://x.com/example/status/2026071404"],
+          "recurring_of": null
+        },
+        {
+          "rank": 5,
+          "title_ko": "수면 단계에 맞춰 설명 길이를 바꾸는 학습 에이전트 실험",
+          "title_en": "Learning Agent Adapts Explanation Length to Sleep Stages",
+          "summary_ko": "페블 연구소가 웨어러블 수면 지표에 따라 다음 날 학습 설명 길이를 조절하는 가상 개인화 실험을 공개했다.",
+          "category": "연구",
+          "x_buzz_ko": "피로를 학습 난이도에 반영하는 발상과 민감정보 활용 우려가 동시에 제기됐다.",
+          "x_links": ["https://x.com/example/status/2026071405"],
+          "recurring_of": null
+        }
+      ]
+    }
+  ]
+}

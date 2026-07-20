@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f2efe8">
+    <meta
+      name="description"
+      content="X(Twitter)에서 화제가 된 오늘의 AI 이슈 Top 5를 날짜별로 읽는 일일 브리핑"
+    >
+    <title>AI 일일 브리핑</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23f2efe8'/%3E%3Cpath d='M10 44h44M18 44V22M32 44V14M46 44V28' fill='none' stroke='%23a52a22' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='18' cy='44' r='4' fill='%231d1a16'/%3E%3Ccircle cx='32' cy='44' r='4' fill='%231d1a16'/%3E%3Ccircle cx='46' cy='44' r='4' fill='%23a52a22'/%3E%3C/svg%3E"
+    >
+    <link rel="stylesheet" href="styles.css">
+    <script src="daily.js" defer></script>
+  </head>
+  <body class="daily-page">
+    <a class="skip-link" href="#main-content">일일 브리핑으로 건너뛰기</a>
+
+    <div class="poster-frame">
+      <header class="site-header">
+        <div class="header-heading-row">
+          <p class="folio">AI CULTURE / DAILY BRIEFING</p>
+        </div>
+
+        <h1><span>오늘의 AI</span> 일일 브리핑</h1>
+
+        <p class="header-intro">
+          X에서 가장 크게 회자된 AI 이슈 다섯 건을 매일 압축해 전합니다.
+          현재 페이지는 더미 데이터로 만든 브리핑 프로토타입입니다.
+        </p>
+
+        <div class="header-meta">
+          <p class="updated-label">
+            <span aria-hidden="true">●</span>
+            UPDATED
+            <time id="updated-date">불러오는 중</time>
+          </p>
+
+          <details class="methodology">
+            <summary>선정 방법론</summary>
+            <p id="methodology-text"></p>
+          </details>
+        </div>
+
+        <a class="daily-archive-link" href="index.html">← MONTHLY ARCHIVE</a>
+
+        <nav class="month-nav daily-date-nav" aria-label="날짜별 브리핑 바로가기">
+          <p class="month-nav-title">DATE JUMP / LATEST FIRST</p>
+          <ol id="date-nav-list" aria-busy="true"></ol>
+        </nav>
+
+        <p class="archive-note">DAILY SIGNALS / EDITORIAL PROTOTYPE</p>
+      </header>
+
+      <main
+        id="main-content"
+        class="daily-viewport"
+        tabindex="0"
+        aria-label="날짜별 AI 일일 브리핑. 최신 날짜부터 과거 순서로 표시됩니다."
+      >
+        <p id="daily-status" class="timeline-status" role="status" aria-live="polite">
+          일일 브리핑을 불러오는 중입니다.
+        </p>
+        <div id="daily-feed" class="daily-feed" aria-busy="true"></div>
+      </main>
+    </div>
+
+    <noscript>
+      <p class="noscript-message">이 브리핑을 보려면 JavaScript를 활성화해 주세요.</p>
+    </noscript>
+  </body>
+</html>
