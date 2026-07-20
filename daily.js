@@ -19,6 +19,16 @@ const WEEKDAYS = Object.freeze([
   "FRI",
   "SAT",
 ]);
+const WEEKDAY_NAMES = Object.freeze([
+  "Sunday",
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+]);
+const OPERATION_ARROWS = Object.freeze(["↓", "↖", "→", "↘"]);
 
 function isValidDate(value) {
   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
@@ -36,6 +46,45 @@ function formatDailyDate(value) {
 
   const weekday = WEEKDAYS[new Date(`${value}T00:00:00Z`).getUTCDay()];
   return `${value.replaceAll("-", ".")} / ${weekday}`;
+}
+
+function formatOperationDate(value) {
+  if (!isValidDate(value)) {
+    return "";
+  }
+
+  const weekday = WEEKDAY_NAMES[new Date(`${value}T00:00:00Z`).getUTCDay()];
+  return `${value.slice(5).replace("-", ".")} ${weekday}`;
+}
+
+function formatOrdinal(value) {
+  if (!Number.isInteger(value) || value < 1) {
+    return "";
+  }
+
+  const lastTwoDigits = value % 100;
+  if (lastTwoDigits >= 11 && lastTwoDigits <= 13) {
+    return `${value}TH`;
+  }
+
+  const suffixes = { 1: "ST", 2: "ND", 3: "RD" };
+  return `${value}${suffixes[value % 10] || "TH"}`;
+}
+
+function formatBriefingPeriod(days) {
+  const dates = days
+    .map((day) => day?.date)
+    .filter(isValidDate)
+    .sort();
+  if (dates.length === 0) {
+    return "";
+  }
+
+  const firstDate = dates[0];
+  const lastDate = dates.at(-1);
+  return `${firstDate.slice(5).replace("-", ".")} → ${lastDate
+    .slice(5)
+    .replace("-", ".")} _${lastDate.slice(0, 4)}`;
 }
 
 function formatRecurringSince(value) {
@@ -186,6 +235,7 @@ function setIssueExpanded(article, expanded) {
 function createDailyIssue(item, date) {
   const titleId = `daily-title-${date}-${item.rank}`;
   const detailId = `daily-detail-${date}-${item.rank}`;
+  const rankLabel = String(item.rank).padStart(2, "0");
   const listItem = createElement("li", { className: "daily-issue" });
   const article = createElement("article", {
     attributes: { "aria-labelledby": titleId },
@@ -203,7 +253,7 @@ function createDailyIssue(item, date) {
 
   const rank = createElement("span", {
     className: "daily-rank",
-    text: String(item.rank).padStart(2, "0"),
+    text: `${date.slice(5).replace("-", ".")} / #${rankLabel}`,
     attributes: { "aria-hidden": "true" },
   });
   const body = createElement("span", { className: "daily-row-body" });
@@ -227,7 +277,7 @@ function createDailyIssue(item, date) {
     meta,
     createElement("span", {
       className: "daily-issue-title",
-      text: item.title_ko,
+      text: `/${rankLabel} ${item.title_ko}`,
       attributes: { id: titleId },
     }),
     createElement("span", {
@@ -236,6 +286,11 @@ function createDailyIssue(item, date) {
     }),
   );
   toggle.append(
+    createElement("span", {
+      className: "daily-slash-marker",
+      text: "»",
+      attributes: { "aria-hidden": "true" },
+    }),
     rank,
     createElement("span", { className: "sr-only", text: `${item.rank}위` }),
     body,
@@ -287,10 +342,12 @@ function createDailyIssue(item, date) {
   return listItem;
 }
 
-function createDaySection(day) {
+function createDaySection(day, index, totalDays) {
   const headingId = `daily-heading-${day.date}`;
   const section = createElement("section", {
-    className: "daily-day-section",
+    className: `daily-day-section daily-day-section--${
+      index % 2 === 0 ? "left" : "right"
+    }`,
     attributes: {
       id: `day-${day.date}`,
       "aria-labelledby": headingId,
@@ -299,18 +356,44 @@ function createDaySection(day) {
   section.dataset.date = day.date;
 
   const heading = createElement("header", { className: "daily-day-heading" });
-  const title = createElement("h2", { attributes: { id: headingId } });
+  const operationCopy = createElement("div", {
+    className: "daily-operation-copy",
+  });
+  const title = createElement("h2", {
+    className: "daily-operation-date",
+    attributes: { id: headingId },
+  });
   title.append(
     createElement("time", {
-      text: formatDailyDate(day.date),
+      text: formatOperationDate(day.date),
       attributes: { datetime: day.date },
     }),
   );
-  heading.append(
-    title,
+  const labels = createElement("div", { className: "daily-operation-labels" });
+  labels.append(
+    createElement("p", {
+      className: "daily-briefing-chip",
+      text: `${formatOrdinal(totalDays - index)} BRIEFING`,
+    }),
     createElement("p", {
       className: "daily-record-count",
-      text: `${day.items.length} RECORDS`,
+      text: `${String(day.items.length).padStart(2, "0")} SIGNALS`,
+    }),
+  );
+  operationCopy.append(
+    title,
+    createElement("p", {
+      className: "daily-operation-year",
+      text: `${day.date.slice(0, 4)} ↓`,
+    }),
+    labels,
+  );
+  heading.append(
+    operationCopy,
+    createElement("span", {
+      className: "daily-operation-arrow",
+      text: OPERATION_ARROWS[index % OPERATION_ARROWS.length],
+      attributes: { "aria-hidden": "true" },
     }),
   );
 
@@ -324,11 +407,63 @@ function createDaySection(day) {
   return section;
 }
 
+function createPosterTitleBlock(days) {
+  const headingId = "daily-poster-heading";
+  const block = createElement("section", {
+    className: "daily-poster-title",
+    attributes: { "aria-labelledby": headingId },
+  });
+  const copy = createElement("div", { className: "daily-poster-title-copy" });
+  copy.append(
+    createElement("p", {
+      className: "daily-poster-kicker",
+      text: "TOP5/DAILY_",
+    }),
+    createElement("h2", {
+      className: "daily-poster-heading",
+      text: "AI 일일 브리핑",
+      attributes: { id: headingId },
+    }),
+    createElement("p", {
+      className: "daily-poster-period",
+      text: formatBriefingPeriod(days),
+    }),
+    createElement("p", {
+      className: "daily-poster-byline",
+      text: "The Daily AI Briefing / Hermes Agent Archive",
+    }),
+  );
+  block.append(
+    createElement("div", {
+      className: "daily-poster-orbit",
+      attributes: { "aria-hidden": "true" },
+    }),
+    copy,
+  );
+  return block;
+}
+
+function createPosterFooter() {
+  const footer = createElement("footer", { className: "daily-poster-footer" });
+  footer.append(
+    createElement("p", {
+      text: "HERMES AGENT / X(TWITTER) SIGNALS / EDITORIAL PROTOTYPE / 2026",
+    }),
+  );
+  return footer;
+}
+
 function renderFeed(container, days) {
   const fragment = document.createDocumentFragment();
-  for (const day of days) {
-    fragment.append(createDaySection(day));
-  }
+  const insertionAfterCount =
+    days.length <= 2 ? days.length : Math.floor(days.length / 2);
+  days.forEach((day, index) => {
+    fragment.append(createDaySection(day, index, days.length));
+    if (index + 1 === insertionAfterCount) {
+      fragment.append(createPosterTitleBlock(days));
+    }
+  });
+  fragment.append(createPosterFooter());
   container.replaceChildren(fragment);
   container.setAttribute("aria-busy", "false");
 }
@@ -417,7 +552,10 @@ if (typeof module !== "undefined" && module.exports) {
   module.exports = {
     CATEGORIES,
     assertDailyData,
+    formatBriefingPeriod,
     formatDailyDate,
+    formatOperationDate,
+    formatOrdinal,
     formatRecurringSince,
     getSafeXLink,
   };
