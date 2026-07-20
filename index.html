@@ -3,33 +3,45 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#080b13">
+    <meta name="theme-color" content="#f2efe8">
     <meta
       name="description"
-      content="X(Twitter)에서 가장 화제가 된 월별 AI 이슈 Top 5를 한눈에 보는 타임라인"
+      content="X(Twitter)에서 가장 화제가 된 월별 AI 이슈 Top 5를 가로로 탐색하는 편집형 타임라인"
     >
     <title>AI 이슈 타임라인</title>
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23080b13'/%3E%3Cpath d='M18 14v36M18 22h26M18 32h18M18 42h26' fill='none' stroke='%237c9cff' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='18' cy='22' r='6' fill='%23dbe4ff'/%3E%3Ccircle cx='18' cy='42' r='6' fill='%238ce6c4'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23f2efe8'/%3E%3Cpath d='M10 44h44M18 44V22M32 44V14M46 44V28' fill='none' stroke='%23a52a22' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='18' cy='44' r='4' fill='%231d1a16'/%3E%3Ccircle cx='32' cy='44' r='4' fill='%231d1a16'/%3E%3Ccircle cx='46' cy='44' r='4' fill='%23a52a22'/%3E%3C/svg%3E"
     >
     <link rel="stylesheet" href="styles.css">
     <script src="app.js" defer></script>
   </head>
   <body>
-    <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
-    <div class="site-glow" aria-hidden="true"></div>
+    <a class="skip-link" href="#main-content">타임라인으로 건너뛰기</a>
 
-    <header class="site-header">
-      <div class="header-inner">
-        <p class="eyebrow"><span aria-hidden="true"></span> 월간 이슈 브리핑</p>
-        <h1>AI 이슈 타임라인</h1>
-        <p class="subtitle">X(Twitter)에서 가장 화제가 된 월별 AI 이슈 Top 5 — 2025.10 ~ 현재</p>
+    <div class="poster-frame">
+      <header class="site-header">
+        <div class="header-heading-row">
+          <p class="folio">AI CULTURE / MONTHLY ARCHIVE</p>
+          <p class="direction-cue" aria-hidden="true">PAST ← &nbsp; → LATEST</p>
+        </div>
+
+        <h1><span>AI 이슈</span> 타임라인</h1>
+
+        <div class="period-labels" aria-label="타임라인 기간">
+          <span id="period-start">시작 월 불러오는 중</span>
+          <span id="period-end">최신 월 불러오는 중</span>
+        </div>
+
+        <p class="header-intro">
+          X에서 가장 크게 회자된 AI 사건을 월별 다섯 개의 기록으로 편집했습니다.
+          왼쪽에서 오른쪽으로 이동하며 기술과 문화의 흐름을 읽어보세요.
+        </p>
 
         <div class="header-meta">
           <p class="updated-label">
-            <span class="status-dot" aria-hidden="true"></span>
-            데이터 기준일
+            <span aria-hidden="true">●</span>
+            UPDATED
             <time id="updated-date">불러오는 중</time>
           </p>
 
@@ -38,49 +50,44 @@
             <p id="methodology-text"></p>
           </details>
         </div>
-      </div>
-    </header>
 
-    <main id="main-content">
-      <section class="filter-panel" aria-labelledby="filter-heading">
-        <div class="filter-heading-row">
-          <div>
-            <p class="section-kicker">아카이브 탐색</p>
-            <h2 id="filter-heading">카테고리로 보기</h2>
+        <section class="filter-panel" aria-labelledby="filter-heading">
+          <div class="filter-heading-row">
+            <h2 id="filter-heading">CATEGORY INDEX</h2>
+            <p id="result-count" class="result-count" aria-live="polite"></p>
           </div>
-          <p id="result-count" class="result-count" aria-live="polite"></p>
-        </div>
-        <div
-          id="category-filters"
-          class="filter-chips"
-          role="group"
-          aria-label="카테고리 필터"
-          aria-busy="true"
-        ></div>
-      </section>
+          <div
+            id="category-filters"
+            class="filter-chips"
+            role="group"
+            aria-label="카테고리 필터"
+            aria-busy="true"
+          ></div>
+        </section>
 
-      <p id="timeline-status" class="timeline-status" role="status" aria-live="polite">
-        타임라인을 불러오는 중입니다.
-      </p>
+        <nav class="month-nav" aria-label="월별 이슈 바로가기">
+          <p class="month-nav-title">MONTH JUMP</p>
+          <ol id="month-nav-list"></ol>
+        </nav>
 
-      <div class="content-layout">
-        <aside class="month-rail" aria-label="월별 탐색">
-          <nav class="month-nav" aria-label="월별 이슈 바로가기">
-            <p class="month-nav-title">월별 보기</p>
-            <ol id="month-nav-list"></ol>
-          </nav>
-        </aside>
+        <p class="archive-note">PUBLIC REPORTS / EDITORIAL ARCHIVE</p>
+      </header>
 
-        <div id="timeline" class="timeline" aria-busy="true"></div>
-      </div>
-    </main>
+      <main
+        id="main-content"
+        class="timeline-viewport"
+        tabindex="0"
+        aria-label="월별 AI 이슈 가로 타임라인. 좌우 방향키로 이동할 수 있습니다."
+      >
+        <p id="timeline-status" class="timeline-status" role="status" aria-live="polite">
+          타임라인을 불러오는 중입니다.
+        </p>
+        <div id="timeline" class="timeline-track" aria-busy="true"></div>
+      </main>
+    </div>
 
     <noscript>
       <p class="noscript-message">이 타임라인을 보려면 JavaScript를 활성화해 주세요.</p>
     </noscript>
-
-    <footer class="site-footer">
-      <p>공개 보도를 바탕으로 정리한 편집형 아카이브입니다.</p>
-    </footer>
   </body>
 </html>
