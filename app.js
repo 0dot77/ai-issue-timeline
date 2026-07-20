@@ -11,12 +11,28 @@ const CATEGORIES = Object.freeze([
   "오픈소스",
   "기타",
 ]);
+const CIRCULAR_GEOMETRY = Object.freeze({
+  size: 1100,
+  center: 550,
+  ringRadius: 276,
+  labelRadius: 330,
+  cardRadius: 455,
+  startAngle: -90,
+  sweepAngle: 300,
+  issueSpread: 24,
+});
+const SVG_NAMESPACE = "http://www.w3.org/2000/svg";
 
 const state = {
   activeCategory: ALL_CATEGORY,
+  activeView: "horizontal",
+  circularIssueByKey: new Map(),
+  circularPositioned: false,
   groups: [],
   scrollFrame: null,
   navigationReady: false,
+  selectedCircularIssueKey: null,
+  viewToggleReady: false,
 };
 
 function formatIssueDate(date, month) {
@@ -101,6 +117,68 @@ function canScrollVertically(element, delta) {
   return delta < 0 ? element.scrollTop > 0 : element.scrollTop < maxScrollTop;
 }
 
+function calculateMonthAngles(
+  monthCount,
+  startAngle = CIRCULAR_GEOMETRY.startAngle,
+  sweepAngle = CIRCULAR_GEOMETRY.sweepAngle,
+) {
+  if (!Number.isInteger(monthCount) || monthCount <= 0) {
+    return [];
+  }
+  if (monthCount === 1) {
+    return [startAngle];
+  }
+
+  const angleStep = sweepAngle / (monthCount - 1);
+  return Array.from(
+    { length: monthCount },
+    (_, index) => startAngle + angleStep * index,
+  );
+}
+
+function calculateIssueAngles(
+  monthAngle,
+  issueCount,
+  spreadAngle = CIRCULAR_GEOMETRY.issueSpread,
+) {
+  if (!Number.isInteger(issueCount) || issueCount <= 0) {
+    return [];
+  }
+
+  const angles = [monthAngle];
+  const pairCount = Math.ceil((issueCount - 1) / 2);
+  const angleStep = pairCount > 0 ? spreadAngle / (pairCount * 2) : 0;
+
+  for (let index = 1; index < issueCount; index += 1) {
+    const distance = Math.ceil(index / 2) * angleStep;
+    angles.push(monthAngle + (index % 2 === 1 ? -distance : distance));
+  }
+
+  return angles;
+}
+
+function isIssueDimmed(issueCategory, activeCategory) {
+  return activeCategory !== ALL_CATEGORY && issueCategory !== activeCategory;
+}
+
+function getPolarPoint(angle, radius, center = CIRCULAR_GEOMETRY.center) {
+  const radians = (angle * Math.PI) / 180;
+  return {
+    x: center + radius * Math.cos(radians),
+    y: center + radius * Math.sin(radians),
+  };
+}
+
+function describeArc(center, radius, startAngle, endAngle) {
+  const start = getPolarPoint(startAngle, radius, center);
+  const end = getPolarPoint(endAngle, radius, center);
+  const largeArcFlag = endAngle - startAngle > 180 ? 1 : 0;
+  return [
+    `M ${start.x} ${start.y}`,
+    `A ${radius} ${radius} 0 ${largeArcFlag} 1 ${end.x} ${end.y}`,
+  ].join(" ");
+}
+
 function assertTimelineData(data) {
   if (
     !data ||
@@ -146,6 +224,24 @@ function createElement(tagName, options = {}) {
   }
 
   return element;
+}
+
+function createSvgElement(tagName, attributes = {}) {
+  const element = document.createElementNS(SVG_NAMESPACE, tagName);
+  for (const [name, value] of Object.entries(attributes)) {
+    element.setAttribute(name, String(value));
+  }
+  return element;
+}
+
+function positionCircularElement(element, point) {
+  const size = CIRCULAR_GEOMETRY.size;
+  element.style.left = `${(point.x / size) * 100}%`;
+  element.style.top = `${(point.y / size) * 100}%`;
+}
+
+function getCircularIssueKey(issue) {
+  return `${issue.month}-${issue.rank}`;
 }
 
 function createSourceFooter(sources) {
@@ -408,6 +504,392 @@ function createPresentMarker(month) {
   return marker;
 }
 
+function getReadableLabelRotation(angle) {
+  let rotation = ((angle + 90 + 180) % 360) - 180;
+  if (rotation > 90) {
+    rotation -= 180;
+  } else if (rotation < -90) {
+    rotation += 180;
+  }
+  return rotation;
+}
+
+function createCircularGraphic(groups, monthAngles) {
+  const { center, ringRadius, size, startAngle, sweepAngle } = CIRCULAR_GEOMETRY;
+  const svg = createSvgElement("svg", {
+    class: "circular-graphic",
+    viewBox: `0 0 ${size} ${size}`,
+    "aria-hidden": "true",
+    focusable: "false",
+  });
+
+  const definitions = createSvgElement("defs");
+  const arrowMarker = createSvgElement("marker", {
+    id: "circular-arrowhead",
+    viewBox: "0 0 10 10",
+    refX: "8",
+    refY: "5",
+    markerWidth: "7",
+    markerHeight: "7",
+    orient: "auto-start-reverse",
+  });
+  arrowMarker.append(
+    createSvgElement("path", {
+      d: "M 0 0 L 10 5 L 0 10 z",
+      class: "circular-arrowhead",
+    }),
+  );
+  definitions.append(arrowMarker);
+
+  const innerGuide = createSvgElement("circle", {
+    class: "circular-ring-guide circular-ring-guide-inner",
+    cx: center,
+    cy: center,
+    r: ringRadius - 34,
+  });
+  const outerGuide = createSvgElement("circle", {
+    class: "circular-ring-guide circular-ring-guide-outer",
+    cx: center,
+    cy: center,
+    r: ringRadius + 60,
+  });
+  const ring = createSvgElement("path", {
+    class: "circular-ring",
+    d: describeArc(
+      center,
+      ringRadius,
+      startAngle,
+      startAngle + sweepAngle,
+    ),
+  });
+
+  svg.append(definitions, innerGuide, outerGuide, ring);
+
+  for (const progress of [0.34, 0.67, 1]) {
+    const endAngle = startAngle + sweepAngle * progress;
+    svg.append(
+      createSvgElement("path", {
+        class: "circular-direction-segment",
+        d: describeArc(center, ringRadius, endAngle - 4, endAngle),
+        "marker-end": "url(#circular-arrowhead)",
+      }),
+    );
+  }
+
+  groups.forEach((group, index) => {
+    const angle = monthAngles[index];
+    const tickStart = getPolarPoint(angle, ringRadius - 13);
+    const tickEnd = getPolarPoint(angle, ringRadius + 13);
+    svg.append(
+      createSvgElement("line", {
+        class: "circular-month-tick",
+        x1: tickStart.x,
+        y1: tickStart.y,
+        x2: tickEnd.x,
+        y2: tickEnd.y,
+      }),
+    );
+
+    const rankOne = group.issues.find((issue) => issue.rank === 1);
+    if (!rankOne) {
+      return;
+    }
+
+    const leaderStart = getPolarPoint(angle, ringRadius + 15);
+    const leaderEnd = getPolarPoint(angle, CIRCULAR_GEOMETRY.cardRadius);
+    svg.append(
+      createSvgElement("line", {
+        class: "circular-leader",
+        x1: leaderStart.x,
+        y1: leaderStart.y,
+        x2: leaderEnd.x,
+        y2: leaderEnd.y,
+        "data-category": rankOne.category,
+        "data-circular-filterable": "",
+        "data-issue-key": getCircularIssueKey(rankOne),
+      }),
+    );
+  });
+
+  return svg;
+}
+
+function createCircularMonthLabel(month, angle) {
+  const label = createElement("span", {
+    className: "circular-month-label",
+    text: formatIssueDate(null, month),
+    attributes: { "aria-hidden": "true" },
+  });
+  label.style.setProperty(
+    "--label-rotation",
+    `${getReadableLabelRotation(angle)}deg`,
+  );
+  positionCircularElement(
+    label,
+    getPolarPoint(angle, CIRCULAR_GEOMETRY.labelRadius),
+  );
+  return label;
+}
+
+function createCircularIssueButton(issue, angle) {
+  const issueKey = getCircularIssueKey(issue);
+  const button = createElement("button", {
+    className: `circular-issue-dot${issue.rank === 1 ? " is-rank-one" : ""}`,
+    attributes: {
+      type: "button",
+      "aria-label": `${formatIssueDate(null, issue.month)} ${issue.rank}위 ${issue.title_ko}`,
+      "aria-controls": "circular-center",
+      "aria-pressed": "false",
+      "data-category": issue.category,
+      "data-circular-filterable": "",
+      "data-issue-key": issueKey,
+      "data-rank": issue.rank,
+    },
+  });
+  positionCircularElement(
+    button,
+    getPolarPoint(angle, CIRCULAR_GEOMETRY.ringRadius),
+  );
+  button.addEventListener("click", () => selectCircularIssue(issueKey));
+  return button;
+}
+
+function createCircularMiniCard(issue, angle) {
+  const issueKey = getCircularIssueKey(issue);
+  const card = createElement("button", {
+    className: "circular-mini-card",
+    attributes: {
+      type: "button",
+      "aria-label": `${formatIssueDate(null, issue.month)} ${issue.rank}위 ${issue.title_ko}`,
+      "aria-controls": "circular-center",
+      "aria-pressed": "false",
+      "data-category": issue.category,
+      "data-circular-filterable": "",
+      "data-issue-key": issueKey,
+    },
+  });
+  card.append(
+    createElement("span", {
+      className: "circular-card-kicker",
+      text: `${formatIssueDate(null, issue.month)} / RANK 01`,
+    }),
+    createElement("strong", {
+      className: "circular-card-title",
+      text: issue.title_ko,
+    }),
+    createElement("span", {
+      className: "circular-card-summary",
+      text: issue.summary_ko,
+    }),
+    createElement("span", {
+      className: "circular-card-action",
+      text: "OPEN RECORD +",
+      attributes: { "aria-hidden": "true" },
+    }),
+  );
+  positionCircularElement(
+    card,
+    getPolarPoint(angle, CIRCULAR_GEOMETRY.cardRadius),
+  );
+  card.addEventListener("click", () => selectCircularIssue(issueKey));
+  return card;
+}
+
+function renderCircularCenter(center, issue = null) {
+  if (!issue) {
+    const issueCount = state.groups.reduce(
+      (total, group) => total + group.issues.length,
+      0,
+    );
+    center.replaceChildren(
+      createElement("span", {
+        className: "circular-center-index",
+        text: `RADIAL ARCHIVE / ${issueCount} RECORDS`,
+      }),
+      createElement("h2", {
+        className: "circular-center-title",
+        text: "AI 이슈 원형 연대기",
+      }),
+      createElement("p", {
+        className: "circular-center-intro",
+        text: "12시의 과거에서 출발해 붉은 원호를 시계 방향으로 따라가면 최신 기록에 닿습니다.",
+      }),
+      createElement("p", {
+        className: "circular-center-guide",
+        text: "링 위의 점 또는 바깥 카드를 선택해 이슈 상세를 확인하세요.",
+      }),
+      createElement("span", {
+        className: "circular-center-accent",
+        attributes: { "aria-hidden": "true" },
+      }),
+    );
+    center.scrollTop = 0;
+    return;
+  }
+
+  const heading = createElement("h2", {
+    className: "circular-detail-title",
+    text: issue.title_ko,
+  });
+  const metadata = createElement("div", { className: "circular-detail-meta" });
+  metadata.append(
+    createElement("time", {
+      text: formatIssueDate(issue.date, issue.month),
+      attributes: { datetime: issue.date || issue.month },
+    }),
+    createElement("span", { text: issue.category }),
+  );
+
+  const buzz = createElement("blockquote", { className: "circular-detail-buzz" });
+  buzz.append(
+    createElement("span", { className: "buzz-label", text: "𝕏 REACTION" }),
+    createElement("p", { text: issue.x_buzz_ko }),
+  );
+
+  const content = [
+    createElement("span", {
+      className: "circular-center-index",
+      text: `${formatIssueDate(null, issue.month)} / RANK ${String(issue.rank).padStart(2, "0")}`,
+    }),
+    heading,
+  ];
+  if (issue.title_en) {
+    content.push(
+      createElement("p", {
+        className: "circular-detail-title-en",
+        text: issue.title_en,
+        attributes: { lang: "en" },
+      }),
+    );
+  }
+  content.push(
+    metadata,
+    createElement("p", {
+      className: "circular-detail-summary",
+      text: issue.summary_ko,
+    }),
+    buzz,
+  );
+
+  const sourceFooter = createSourceFooter(issue.sources);
+  if (sourceFooter) {
+    content.push(sourceFooter);
+  }
+  center.replaceChildren(...content);
+  center.scrollTop = 0;
+}
+
+function selectCircularIssue(issueKey) {
+  const issue = state.circularIssueByKey.get(issueKey);
+  const stage = document.querySelector("#circular-timeline");
+  if (!issue || stage.classList.contains("is-empty")) {
+    return;
+  }
+
+  state.selectedCircularIssueKey = issueKey;
+  for (const element of document.querySelectorAll(
+    "#circular-timeline [data-issue-key]",
+  )) {
+    const isSelected = element.dataset.issueKey === issueKey;
+    element.classList.toggle("is-selected", isSelected);
+    if (element.matches("button")) {
+      element.setAttribute("aria-pressed", String(isSelected));
+    }
+  }
+
+  const center = document.querySelector("#circular-center");
+  renderCircularCenter(center, issue);
+  document.querySelector("#circular-status").textContent =
+    `${formatIssueDate(null, issue.month)} ${issue.rank}위 ${issue.title_ko} 상세가 중앙에 표시되었습니다.`;
+}
+
+function resetCircularSelection() {
+  state.selectedCircularIssueKey = null;
+  for (const element of document.querySelectorAll(
+    "#circular-timeline [data-issue-key]",
+  )) {
+    element.classList.remove("is-selected");
+    if (element.matches("button")) {
+      element.setAttribute("aria-pressed", "false");
+    }
+  }
+
+  const center = document.querySelector("#circular-center");
+  if (center) {
+    renderCircularCenter(center);
+  }
+  document.querySelector("#circular-status").textContent =
+    "카테고리 필터 변경으로 선택이 해제되었습니다.";
+}
+
+function renderCircularTimeline(container, groups) {
+  const monthAngles = calculateMonthAngles(groups.length);
+  const fragment = document.createDocumentFragment();
+  state.circularIssueByKey.clear();
+  state.circularPositioned = false;
+  state.selectedCircularIssueKey = null;
+
+  fragment.append(createCircularGraphic(groups, monthAngles));
+  fragment.append(
+    createElement("span", {
+      className: "circular-poster-block circular-poster-block-one",
+      attributes: { "aria-hidden": "true" },
+    }),
+    createElement("span", {
+      className: "circular-poster-block circular-poster-block-two",
+      attributes: { "aria-hidden": "true" },
+    }),
+  );
+
+  groups.forEach((group, groupIndex) => {
+    const monthAngle = monthAngles[groupIndex];
+    const issues = [...group.issues].sort(
+      (first, second) => first.rank - second.rank,
+    );
+    const issueAngles = calculateIssueAngles(
+      monthAngle,
+      issues.length,
+      CIRCULAR_GEOMETRY.issueSpread,
+    );
+
+    fragment.append(createCircularMonthLabel(group.month, monthAngle));
+    issues.forEach((issue, issueIndex) => {
+      state.circularIssueByKey.set(getCircularIssueKey(issue), issue);
+      fragment.append(createCircularIssueButton(issue, issueAngles[issueIndex]));
+    });
+
+    const rankOne = issues.find((issue) => issue.rank === 1);
+    if (rankOne) {
+      fragment.append(createCircularMiniCard(rankOne, monthAngle));
+    }
+  });
+
+  const center = createElement("section", {
+    className: "circular-center",
+    attributes: {
+      id: "circular-center",
+      "aria-label": "원형 타임라인 안내 및 선택 이슈 상세",
+    },
+  });
+  renderCircularCenter(center);
+
+  const emptyState = createElement("div", {
+    className: "empty-state circular-empty-state",
+    attributes: { id: "circular-empty-state", hidden: "" },
+  });
+  emptyState.append(
+    createElement("strong", { text: "표시할 기록이 없습니다." }),
+    createElement("p", { text: "다른 카테고리를 선택해 주세요." }),
+  );
+
+  fragment.append(center, emptyState);
+  container.replaceChildren(fragment);
+  container.setAttribute("aria-busy", "false");
+  if (state.activeView === "circular") {
+    window.requestAnimationFrame(centerCircularViewport);
+  }
+}
+
 function renderFilters(container) {
   const fragment = document.createDocumentFragment();
 
@@ -547,6 +1029,80 @@ function requestActiveMonthUpdate() {
   state.scrollFrame = window.requestAnimationFrame(updateActiveMonthFromScroll);
 }
 
+function centerCircularViewport() {
+  const viewport = document.querySelector("#circular-view");
+  if (!viewport || viewport.hidden) {
+    return;
+  }
+
+  viewport.scrollLeft = Math.max(
+    0,
+    (viewport.scrollWidth - viewport.clientWidth) / 2,
+  );
+  viewport.scrollTop = Math.max(
+    0,
+    (viewport.scrollHeight - viewport.clientHeight) / 2,
+  );
+  state.circularPositioned = true;
+}
+
+function setTimelineView(view) {
+  if (view !== "horizontal" && view !== "circular") {
+    return;
+  }
+
+  state.activeView = view;
+  const isCircular = view === "circular";
+  const horizontalView = document.querySelector("#main-content");
+  const circularView = document.querySelector("#circular-view");
+  const monthNavigation = document.querySelector(".month-nav");
+  horizontalView.hidden = isCircular;
+  circularView.hidden = !isCircular;
+  monthNavigation.hidden = isCircular;
+  document.querySelector(".site-header").dataset.timelineView = view;
+  document.querySelector(".skip-link").setAttribute(
+    "href",
+    isCircular ? "#circular-view" : "#main-content",
+  );
+
+  for (const button of document.querySelectorAll("[data-timeline-view]")) {
+    button.setAttribute(
+      "aria-pressed",
+      String(button.dataset.timelineView === view),
+    );
+  }
+
+  if (isCircular && !state.circularPositioned) {
+    window.requestAnimationFrame(centerCircularViewport);
+  } else if (!isCircular) {
+    requestActiveMonthUpdate();
+  }
+}
+
+function setupViewToggle() {
+  if (state.viewToggleReady) {
+    return;
+  }
+
+  for (const button of document.querySelectorAll("[data-timeline-view]")) {
+    button.addEventListener("click", () => {
+      setTimelineView(button.dataset.timelineView);
+    });
+  }
+  window.addEventListener(
+    "resize",
+    () => {
+      state.circularPositioned = false;
+      if (state.activeView === "circular") {
+        window.requestAnimationFrame(centerCircularViewport);
+      }
+    },
+    { passive: true },
+  );
+  state.viewToggleReady = true;
+  setTimelineView(state.activeView);
+}
+
 function setupHorizontalNavigation() {
   if (state.navigationReady) {
     return;
@@ -621,6 +1177,36 @@ function syncYearBoundaries(visibleMonths) {
   }
 }
 
+function applyCircularCategoryFilter(category, visibleIssueCount) {
+  const stage = document.querySelector("#circular-timeline");
+  if (!stage) {
+    return;
+  }
+
+  for (const element of stage.querySelectorAll("[data-circular-filterable]")) {
+    const isDimmed = isIssueDimmed(element.dataset.category, category);
+    element.classList.toggle("is-dimmed", isDimmed);
+  }
+
+  const selectedIssue = state.circularIssueByKey.get(
+    state.selectedCircularIssueKey,
+  );
+  if (selectedIssue && isIssueDimmed(selectedIssue.category, category)) {
+    resetCircularSelection();
+  }
+
+  const isEmpty = visibleIssueCount === 0;
+  stage.classList.toggle("is-empty", isEmpty);
+  const center = document.querySelector("#circular-center");
+  const emptyState = document.querySelector("#circular-empty-state");
+  if (center) {
+    center.hidden = isEmpty;
+  }
+  if (emptyState) {
+    emptyState.hidden = !isEmpty;
+  }
+}
+
 function applyCategoryFilter(category) {
   state.activeCategory = category;
   const visibleGroups = filterGroupsByCategory(state.groups, category);
@@ -679,6 +1265,8 @@ function applyCategoryFilter(category) {
       ? `ALL / ${visibleIssueCount}`
       : `${category} / ${visibleIssueCount}`;
 
+  applyCircularCategoryFilter(category, visibleIssueCount);
+
   syncYearBoundaries(visibleMonths);
   setActiveMonth(visibleMonths[0] || "");
   if (visibleMonths.length > 0) {
@@ -699,7 +1287,9 @@ function renderPeriod(groups) {
 async function loadTimeline() {
   const status = document.querySelector("#timeline-status");
   const timeline = document.querySelector("#timeline");
+  const circularTimeline = document.querySelector("#circular-timeline");
   const filters = document.querySelector("#category-filters");
+  setupViewToggle();
 
   try {
     const response = await fetch(DATA_URL);
@@ -719,12 +1309,16 @@ async function loadTimeline() {
 
     renderFilters(filters);
     renderTimeline(timeline, state.groups);
+    renderCircularTimeline(circularTimeline, state.groups);
     renderMonthNavigation(document.querySelector("#month-nav-list"), state.groups);
     setupHorizontalNavigation();
     applyCategoryFilter(ALL_CATEGORY);
 
     status.textContent = "타임라인을 불러왔습니다.";
     status.classList.add("is-hidden");
+    const circularStatus = document.querySelector("#circular-status");
+    circularStatus.textContent = "원형 타임라인을 불러왔습니다.";
+    circularStatus.classList.add("is-hidden");
   } catch {
     status.classList.add("is-error");
     status.textContent =
@@ -733,6 +1327,11 @@ async function loadTimeline() {
     document.querySelector("#period-start").textContent = "ARCHIVE START — ERROR";
     document.querySelector("#period-end").textContent = "LATEST — ERROR";
     timeline.setAttribute("aria-busy", "false");
+    circularTimeline.setAttribute("aria-busy", "false");
+    const circularStatus = document.querySelector("#circular-status");
+    circularStatus.classList.add("is-error");
+    circularStatus.textContent =
+      "데이터를 불러오지 못했습니다. 잠시 후 페이지를 새로고침해 주세요.";
     filters.setAttribute("aria-busy", "false");
   }
 }
@@ -741,12 +1340,15 @@ if (typeof module !== "undefined" && module.exports) {
   module.exports = {
     ALL_CATEGORY,
     CATEGORIES,
+    calculateIssueAngles,
+    calculateMonthAngles,
     canScrollVertically,
     filterGroupsByCategory,
     formatIssueDate,
     getSafeSource,
     getYearBoundaryMonths,
     groupIssuesByMonth,
+    isIssueDimmed,
     normalizeWheelDelta,
   };
 }

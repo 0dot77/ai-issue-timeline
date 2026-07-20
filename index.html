@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#f2efe8">
     <meta
       name="description"
-      content="X(Twitter)에서 가장 화제가 된 월별 AI 이슈 Top 5를 가로로 탐색하는 편집형 타임라인"
+      content="X(Twitter)에서 가장 화제가 된 월별 AI 이슈 Top 5를 가로·원형 뷰로 탐색하는 편집형 타임라인"
     >
     <title>AI 이슈 타임라인</title>
     <link
@@ -35,7 +35,7 @@
 
         <p class="header-intro">
           X에서 가장 크게 회자된 AI 사건을 월별 다섯 개의 기록으로 편집했습니다.
-          왼쪽에서 오른쪽으로 이동하며 기술과 문화의 흐름을 읽어보세요.
+          과거에서 최신으로 이동하며 기술과 문화의 흐름을 읽어보세요.
         </p>
 
         <div class="header-meta">
@@ -50,6 +50,28 @@
             <p id="methodology-text"></p>
           </details>
         </div>
+
+        <section class="view-switcher" aria-labelledby="view-switcher-heading">
+          <h2 id="view-switcher-heading">TIMELINE VIEW</h2>
+          <div class="view-toggle" role="group" aria-label="타임라인 보기 방식">
+            <button
+              type="button"
+              class="view-toggle-button"
+              data-timeline-view="horizontal"
+              aria-pressed="true"
+            >
+              HORIZONTAL
+            </button>
+            <button
+              type="button"
+              class="view-toggle-button"
+              data-timeline-view="circular"
+              aria-pressed="false"
+            >
+              CIRCULAR
+            </button>
+          </div>
+        </section>
 
         <section class="filter-panel" aria-labelledby="filter-heading">
           <div class="filter-heading-row">
@@ -84,6 +106,20 @@
         </p>
         <div id="timeline" class="timeline-track" aria-busy="true"></div>
       </main>
+
+      <section
+        id="circular-view"
+        class="circular-viewport"
+        role="main"
+        tabindex="0"
+        aria-label="월별 AI 이슈 원형 타임라인. 시계 방향으로 과거부터 최신 기록을 탐색할 수 있습니다."
+        hidden
+      >
+        <p id="circular-status" class="timeline-status" role="status" aria-live="polite">
+          원형 타임라인을 불러오는 중입니다.
+        </p>
+        <div id="circular-timeline" class="circular-stage" aria-busy="true"></div>
+      </section>
     </div>
 
     <noscript>
