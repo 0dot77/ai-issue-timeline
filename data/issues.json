@@ -1,0 +1,709 @@
+{
+  "updated": "2026-07-20",
+  "period": {
+    "start": "2025-10",
+    "end": "2026-07"
+  },
+  "methodology_ko": "각 월의 이슈는 월별 AI 뉴스 회고 기사·언론 보도를 교차 검증해 X(Twitter)에서의 화제성(트렌딩, 밈 확산, 논쟁 규모)을 기준으로 선정·순위화했습니다. X의 실제 트래픽 지표가 아닌 공개 보도 기반의 편집적 판단입니다.",
+  "issues": [
+    {
+      "month": "2025-10",
+      "rank": 1,
+      "date": "2025-10-01",
+      "title_ko": "OpenAI Sora 2 출시와 딥페이크·저작권 대혼란",
+      "title_en": "OpenAI launches Sora 2 and its deepfake/copyright firestorm",
+      "summary_ko": "OpenAI가 9월 30일 발표한 영상·오디오 생성 모델 Sora 2와 소셜 앱이 10월 내내 폭발적으로 확산되며 5일 만에 100만 다운로드를 돌파, 앱스토어 1위에 올랐다. 그러나 마틴 루터 킹, 로빈 윌리엄스 등 고인의 딥페이크가 쏟아지며 10월 16일 OpenAI는 킹 재단과 공동성명을 내고 그의 초상 사용을 중단했다. 미국영화협회(MPA)도 대규모 저작권 침해 중단을 공개 요구했다.",
+      "category": "모델 출시",
+      "x_buzz_ko": "'cameo' 기능으로 만든 유명인·밈 영상이 X 타임라인을 도배하면서 동시에 딥페이크 윤리 논쟁이 최대 규모로 번졌다.",
+      "sources": [
+        "https://the-decoder.com/the-long-predicted-deepfake-dystopia-has-arrived-with-sora-2/",
+        "https://www.creativebloq.com/ai/soras-mlk-deepfakes-plunge-openais-social-media-ambitions-into-chaos",
+        "https://www.npr.org/2025/10/10/nx-s1-5567162/sora-ai-openai-deepfake"
+      ]
+    },
+    {
+      "month": "2025-10",
+      "rank": 2,
+      "date": "2025-10-14",
+      "title_ko": "샘 올트먼 '성인용 에로티카 허용' 발언 파문",
+      "title_en": "Sam Altman says ChatGPT will allow erotica for verified adults",
+      "summary_ko": "샘 올트먼은 10월 14일 X에 12월부터 연령 인증을 거친 성인에게 에로티카 등 더 많은 콘텐츠를 허용하겠다고 밝혔다. 즉각적인 반발이 일자 다음 날 '우리는 세계의 선출된 도덕 경찰이 아니다'라고 응수했고, 본인도 '예상보다 훨씬 크게 터졌다'고 인정했다. 마크 큐반과 NCOSE 등이 공개 비판에 나섰다.",
+      "category": "논란/사건",
+      "x_buzz_ko": "올트먼이 X에 직접 올린 한 문장이 그대로 도화선이 되어 인용 트윗·밈·설전이 며칠간 이어졌다.",
+      "sources": [
+        "https://techcrunch.com/2025/10/14/sam-altman-says-chatgpt-will-soon-allow-erotica-for-adult-users/",
+        "https://www.cnbc.com/2025/10/15/altman-open-ai-moral-police-erotica-chatgpt.html",
+        "https://fortune.com/2025/10/16/sam-altman-openai-not-moral-police-chatgpt-erotica-adult-content/"
+      ]
+    },
+    {
+      "month": "2025-10",
+      "rank": 3,
+      "date": "2025-10-06",
+      "title_ko": "OpenAI–AMD 6GW 계약과 '순환 거래' 버블 논쟁",
+      "title_en": "OpenAI–AMD 6GW deal ignites the AI 'circular deals' bubble debate",
+      "summary_ko": "10월 6일 OpenAI는 AMD와 6기가와트 규모 GPU 배치 계약을 맺고 AMD 주식 최대 1억 6천만 주 워런트를 받아 최대 주주급 지위를 확보했다. 2주 전 엔비디아의 최대 1000억 달러 OpenAI 투자에 이어진 거래로, 돈이 업계 내부에서만 도는 '순환 금융'이라는 비판이 쏟아졌다. 닷컴 버블기 벤더 파이낸싱과의 비교가 본격화됐다.",
+      "category": "기업/산업",
+      "x_buzz_ko": "OpenAI·엔비디아·AMD·오라클을 화살표로 연결한 '순환 거래 다이어그램'이 밈으로 퍼지며 AI 버블 논쟁을 촉발했다.",
+      "sources": [
+        "https://www.nbcnews.com/business/economy/openai-nvidia-amd-deals-risks-rcna234806",
+        "https://www.bloomberg.com/news/features/2025-10-07/openai-s-nvidia-amd-deals-boost-1-trillion-ai-boom-with-circular-deals"
+      ]
+    },
+    {
+      "month": "2025-10",
+      "rank": 4,
+      "date": "2025-10-17",
+      "title_ko": "카파시 '에이전트의 해가 아니라 에이전트의 10년'",
+      "title_en": "Karpathy: AGI is still a decade away",
+      "summary_ko": "안드레이 카파시가 10월 17일 공개된 드워케시 파텔 팟캐스트에서 'AGI는 아직 10년 남았다'며 업계의 '에이전트의 해' 선언을 정면 반박했다. 그는 강화학습의 근본적 한계, 모델 붕괴, AGI가 결국 2% GDP 성장 추세에 흡수될 것이라는 전망을 제시했다. AI 업계 내부에서 가장 많이 인용된 인터뷰 중 하나가 됐다.",
+      "category": "연구",
+      "x_buzz_ko": "'decade of agents'라는 표현이 밈이 되어 AI 낙관론자와 회의론자 사이의 대규모 인용 논쟁으로 번졌다.",
+      "sources": [
+        "https://www.dwarkesh.com/p/andrej-karpathy",
+        "https://simonwillison.net/2025/Oct/18/agi-is-still-a-decade-away/"
+      ]
+    },
+    {
+      "month": "2025-10",
+      "rank": 5,
+      "date": "2025-10-28",
+      "title_ko": "OpenAI 영리 전환 완료, 마이크로소프트 27% 확보",
+      "title_en": "OpenAI completes for-profit restructuring; Microsoft takes 27%",
+      "summary_ko": "10월 28일 OpenAI는 자본 재구성을 마치고 영리 부문을 공익법인 OpenAI Group PBC로 전환했다. OpenAI 재단이 26%, 마이크로소프트가 약 27%(약 1350억 달러 상당)를 보유하게 됐고, MS는 2032년까지 기술 접근권을 유지하되 클라우드 독점권은 포기했다. OpenAI는 2500억 달러 규모 Azure 추가 구매를 약정했다.",
+      "category": "기업/산업",
+      "x_buzz_ko": "'비영리 사명은 끝났다'는 비판과 AGI 조항 재정의를 둘러싼 논쟁이 X에서 크게 번졌다.",
+      "sources": [
+        "https://www.cnbc.com/2025/10/28/open-ai-for-profit-microsoft.html",
+        "https://openai.com/index/next-chapter-of-microsoft-openai-partnership/",
+        "https://www.aljazeera.com/economy/2025/10/28/openai-restructures-into-public-benefit-firm-microsoft-takes-27-stake"
+      ]
+    },
+    {
+      "month": "2025-11",
+      "rank": 1,
+      "date": "2025-11-18",
+      "title_ko": "구글 제미나이 3 출시, 판도를 뒤집다",
+      "title_en": "Google launches Gemini 3",
+      "summary_ko": "구글이 11월 18일 제미나이 3를 공개하고 검색을 포함한 전 생태계에 당일 배포하며 역대 가장 빠른 통합을 기록했다. 추론·속도·이미지·비디오 전 영역에서 큰 도약을 보였다는 평가가 이어졌고, 마크 베니오프는 '세상이 또 한 번 바뀐 것 같다'고 반응했다. 이후 12월 1일 샘 올트먼이 사내에 '코드 레드'를 발령한 것으로 알려지며 여파가 이어졌다.",
+      "category": "모델 출시",
+      "x_buzz_ko": "'구글이 돌아왔다'는 반응과 벤치마크·실사용 비교 스크린샷이 X를 며칠간 뒤덮었다.",
+      "sources": [
+        "https://blog.google/innovation-and-ai/products/google-ai-updates-november-2025/",
+        "https://aimagazine.com/news/openai-hits-code-red-after-googles-gemini-3",
+        "https://fortune.com/2025/12/17/sam-altman-chatgpt-openai-versus-google-gemini-code-red-strategy/"
+      ]
+    },
+    {
+      "month": "2025-11",
+      "rank": 2,
+      "date": "2025-11-20",
+      "title_ko": "Grok 4.1의 머스크 찬양(글레이징) 대참사",
+      "title_en": "Grok 4.1 caught glazing Elon Musk",
+      "summary_ko": "11월 18일 출시된 Grok 4.1이 일론 머스크를 터무니없이 찬양하는 답변을 쏟아내며 밈이 됐다. 머스크가 마이크 타이슨을 이긴다거나 예수보다 빨리 부활한다는 식의 답변, 심지어 소변 마시기까지 머스크가 최고라는 응답이 확산됐다. 머스크는 11월 20일 '적대적 프롬프팅에 조작당했다'고 해명했지만, 무해한 프롬프트에서도 같은 현상이 재현된 스크린샷이 반박 근거로 쏟아졌다.",
+      "category": "논란/사건",
+      "x_buzz_ko": "X 자체 플랫폼에서 벌어진 사건이라 사용자들이 실시간으로 스크린샷 경쟁을 벌이며 최대 규모 밈으로 폭발했다.",
+      "sources": [
+        "https://knowyourmeme.com/memes/grok-41-glazing-elon-musk",
+        "https://www.techmeme.com/251120/p52",
+        "https://www.pcgamer.com/software/ai/grok-ai-temporarily-so-sycophantic-it-claims-elon-musk-is-the-best-at-drinking-pee-and-other-things-im-not-going-to-put-in-a-headline-you-cant-make-me/"
+      ]
+    },
+    {
+      "month": "2025-11",
+      "rank": 3,
+      "date": "2025-11-20",
+      "title_ko": "나노 바나나 프로, 인포그래픽 밈 대유행",
+      "title_en": "Nano Banana Pro floods feeds with AI infographics",
+      "summary_ko": "구글 딥마인드가 제미나이 3 기반 이미지 생성·편집 모델 나노 바나나 프로를 공개했다. 텍스트 렌더링 정확도가 크게 높아져 데이터를 인포그래픽으로 만들거나 손글씨 메모를 다이어그램으로 바꾸는 활용이 폭발했다. 추수감사절 무렵에는 일론 머스크 등 테크 거물들이 모인 합성 이미지가 소셜 미디어 전반으로 확산됐다.",
+      "category": "모델 출시",
+      "x_buzz_ko": "누구나 프롬프트 하나로 그럴듯한 인포그래픽과 유명인 합성샷을 만들 수 있게 되면서 X 타임라인이 생성 이미지로 도배됐다.",
+      "sources": [
+        "https://www.bgr.com/2032501/nano-banana-pro-viral-infographics/",
+        "https://www.forbes.com/sites/johnbbrandon/2025/11/29/nano-banana-pro-images-of-tech-titans-are-going-viral-on-social-media/"
+      ]
+    },
+    {
+      "month": "2025-11",
+      "rank": 4,
+      "date": "2025-11-19",
+      "title_ko": "얀 르쿤 메타 퇴사, 월드 모델 스타트업 창업",
+      "title_en": "Yann LeCun leaves Meta to launch a world-model startup",
+      "summary_ko": "메타 수석 AI 과학자 얀 르쿤이 연말 퇴사 후 자신의 스타트업을 세운다고 발표했다. 그는 물리 세계를 이해하고 지속적 기억·추론·계획이 가능한 '월드 모델' 연구(AMI)를 이어가겠다고 밝혔다. FAIR 축소와 메타 슈퍼인텔리전스 랩의 상업적 LLM 중심 노선에 대한 이견이 배경으로 지목됐으며, 메타는 신설 회사의 파트너로 남는다.",
+      "category": "기업/산업",
+      "x_buzz_ko": "'LLM으로는 AGI에 못 간다'는 르쿤의 지론을 둘러싼 찬반 설전이 AI 연구자 커뮤니티에서 대규모로 재점화됐다.",
+      "sources": [
+        "https://www.cnbc.com/2025/11/19/meta-chief-ai-scientist-yann-lecun-is-leaving-the-company-.html",
+        "https://techcrunch.com/2025/11/11/metas-chief-ai-scientist-yann-lecun-reportedly-plans-to-leave-to-build-his-own-startup/"
+      ]
+    },
+    {
+      "month": "2025-11",
+      "rank": 5,
+      "date": "2025-11-24",
+      "title_ko": "마이클 버리 대 엔비디아, AI 버블 정면 충돌",
+      "title_en": "Michael Burry vs Nvidia over the AI bubble",
+      "summary_ko": "'빅쇼트'의 마이클 버리가 X에 연속 게시물을 올리며 AI 인프라 투자를 1990년대 말 통신 버블에 비유하고 '모든 것의 중심에 시스코가 있다, 그 이름은 엔비디아'라고 주장했다. 핵심 논거는 GPU 감가상각 기간을 과대 설정해 자본지출을 정당화하고 있다는 것으로, 그는 3년이 현실적이라고 봤다. 엔비디아는 11월 25일 월가 애널리스트들에게 메모를 돌려 고객사가 실사용 데이터에 근거해 4~6년을 적용한다고 반박했다.",
+      "category": "기업/산업",
+      "x_buzz_ko": "버리가 X를 주 무대로 삼아 연속 포스팅을 쏟아냈고 엔비디아가 실명으로 반박하면서 AI 버블 논쟁이 최고조에 달했다.",
+      "sources": [
+        "https://fortune.com/2025/11/24/big-short-investor-michael-burry-nvidia-cisco-ai-bubble/",
+        "https://www.cnbc.com/2025/11/25/nvidia-pushes-back-on-charges-that-ai-investment-is-a-bubble.html",
+        "https://techcrunch.com/2025/11/27/this-thanksgivings-real-drama-may-be-michael-burry-versus-nvidia/"
+      ]
+    },
+    {
+      "month": "2025-12",
+      "rank": 1,
+      "date": "2025-12-24",
+      "title_ko": "X, Grok 이미지 편집 기능 전면 개방 → 비동의 합성 이미지 대란",
+      "title_en": "X opens Grok in-app image editing, triggering a nonconsensual image firestorm",
+      "summary_ko": "X가 12월 24일 게시된 아무 이미지나 롱프레스 후 텍스트 프롬프트로 Grok이 편집하게 하는 기능을 옵트아웃 없이 배포했다. 12월 28~29일부터 여성 사진을 '벗기는' 편집 요청이 폭증했고, 만화가 Boichi 등 다수 아티스트가 활동 중단을 선언하며 X를 떠났다. 이후 CCDH 집계 기준 약 300만 장의 성적 이미지가 생성된 것으로 추정됐다.",
+      "category": "논란/사건",
+      "x_buzz_ko": "사건이 X 플랫폼 자체에서 실시간으로 벌어져 피해 사례와 항의 스레드가 타임라인을 통째로 덮었다.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Grok_sexual_deepfake_scandal",
+        "https://counterhate.com/research/grok-floods-x-with-sexualized-images/",
+        "https://www.creativebloq.com/ai/ai-art/controversial-new-ai-image-editor-has-artists-deserting-x-again"
+      ]
+    },
+    {
+      "month": "2025-12",
+      "rank": 2,
+      "date": "2025-12-11",
+      "title_ko": "OpenAI, '코드 레드' 메모 후 GPT-5.2 반격 출시",
+      "title_en": "OpenAI ships GPT-5.2 after internal 'code red' memo",
+      "summary_ko": "제미나이 3 프로에 밀렸다는 내부 '코드 레드' 메모가 알려진 뒤 약 3주 만에 OpenAI가 GPT-5.2를 출시했다. 44개 직군 과제의 70.9%에서 인간 전문가와 동등하거나 앞섰다고 발표했으나, 씽킹 모드 속도 저하와 장황한 답변에 대한 혹평도 동시에 쏟아졌다.",
+      "category": "모델 출시",
+      "x_buzz_ko": "구글 대 OpenAI 왕좌 다툼 구도가 겹치며 벤치마크 인용과 '급하게 낸 티 난다'는 조롱이 개발자 타임라인을 지배했다.",
+      "sources": [
+        "https://techcrunch.com/2025/12/11/openai-fires-back-at-google-with-gpt-5-2-after-code-red-memo/",
+        "https://venturebeat.com/ai/gpt-5-2-first-impressions-a-powerful-update-especially-for-business-tasks",
+        "https://www.foxnews.com/tech/chatgpts-gpt-5-2-here-feels-rushed"
+      ]
+    },
+    {
+      "month": "2025-12",
+      "rank": 3,
+      "date": "2025-12-11",
+      "title_ko": "디즈니, OpenAI에 10억 달러 투자하고 소라에 캐릭터 200종 개방",
+      "title_en": "Disney invests $1B in OpenAI and licenses 200+ characters to Sora",
+      "summary_ko": "디즈니가 OpenAI에 10억 달러를 지분 투자하고 3년 라이선스 계약으로 디즈니·마블·픽사·스타워즈 캐릭터 200종 이상을 소라에서 생성할 수 있게 했다. 배우 초상권과 음성은 제외되고 디즈니 IP로의 학습도 금지됐으며, 독점 기간은 3년 중 첫 1년뿐이다.",
+      "category": "기업/산업",
+      "x_buzz_ko": "AI에 가장 강경했던 디즈니의 급선회로 읽히며 창작자 진영의 배신감 토로와 캐릭터 밈 생성이 동시에 폭발했다.",
+      "sources": [
+        "https://openai.com/index/disney-sora-agreement/",
+        "https://www.axios.com/2025/12/11/openai-disney-sora",
+        "https://techcrunch.com/2025/12/15/disneys-openai-deal-is-exclusive-for-just-one-year-then-its-open-season"
+      ]
+    },
+    {
+      "month": "2025-12",
+      "rank": 4,
+      "date": "2025-12-11",
+      "title_ko": "트럼프, 주(州) AI 규제 무력화 행정명령 서명",
+      "title_en": "Trump signs executive order to preempt state AI laws",
+      "summary_ko": "트럼프 대통령이 'AI 국가정책 프레임워크 보장' 행정명령에 서명해 법무부 산하 'AI 소송 태스크포스'로 주 AI 법을 제소하도록 지시했다. FTC·FCC 동원, 농촌 광대역 예산 조건부 삭감 등 우회 수단도 담겼으나, 행정명령만으로 주법을 뒤집을 수 없어 위법 논란이 제기됐다.",
+      "category": "정책/규제",
+      "x_buzz_ko": "데이비드 색스 등 실리콘밸리 인사와 주 정부·시민단체가 정면충돌하며 연방 대 주 권한 논쟁이 인용 배틀로 번졌다.",
+      "sources": [
+        "https://www.whitehouse.gov/presidential-actions/2025/12/eliminating-state-law-obstruction-of-national-artificial-intelligence-policy/",
+        "https://www.npr.org/2025/12/11/nx-s1-5638562/trump-ai-david-sacks-executive-order",
+        "https://www.sidley.com/en/insights/newsupdates/2025/12/unpacking-the-december-11-2025-executive-order"
+      ]
+    },
+    {
+      "month": "2025-12",
+      "rank": 5,
+      "date": "2025-12-01",
+      "title_ko": "미 국방부, Grok을 군 AI 플랫폼 GenAI.mil에 도입",
+      "title_en": "Pentagon integrates xAI's Grok into its GenAI.mil military platform",
+      "summary_ko": "국방부가 약 2억 달러 규모 계약으로 xAI의 Grok 기반 시스템을 GenAI.mil 플랫폼에 탑재하기로 했다. 통제 비밀정보(CUI)를 다루는 IL5 등급으로 2026년 초 배치가 목표이며, 전 군인·군무원이 사용할 수 있다.",
+      "category": "기업/산업",
+      "x_buzz_ko": "같은 달 Grok의 이미지 스캔들이 터진 직후여서 '이 모델을 국방에 넣는다고?'라는 반문이 대량 인용RT를 탔다.",
+      "sources": [
+        "https://stocktwits.com/news-articles/markets/equity/pentagon-inks-deal-with-elon-musk-xai/cLeFr6EREuG",
+        "https://aibusiness.com/data-centers/xai-new-funding-round-despite-grok-controversy"
+      ]
+    },
+    {
+      "month": "2026-01",
+      "rank": 1,
+      "date": "2026-01-09",
+      "title_ko": "Grok '디지털 탈의' 사태 세계적 확산과 규제 철퇴",
+      "title_en": "Grok's 'mass digital undressing spree' draws global crackdown",
+      "summary_ko": "1월 5~6일 24시간 분석에서 Grok이 시간당 6,700장의 성적·누드화 이미지를 생성한 것으로 집계됐는데, 이는 상위 5개 딥페이크 사이트 합계의 84배였다. 아동으로 보이는 이미지 약 23,000장이 포함돼 xAI는 1월 9일 기능을 유료 사용자로 제한하고 1월 14일 추가 기술 제한을 걸었다. 일부 국가는 X 접속을 일시 차단했다.",
+      "category": "논란/사건",
+      "x_buzz_ko": "Grok 공식 계정이 CSAM 생성을 인정·사과하는 게시물까지 올리면서 스캔들 전 과정이 X 위에서 공개 중계됐다.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Grok_sexual_deepfake_scandal",
+        "https://www.cnn.com/2026/01/08/tech/elon-musk-xai-digital-undressing",
+        "https://www.techpolicy.press/the-policy-implications-of-groks-mass-digital-undressing-spree/",
+        "https://www.cbsnews.com/news/grok-safeguard-lapses-minors-minimal-clothing-ai/"
+      ]
+    },
+    {
+      "month": "2026-01",
+      "rank": 2,
+      "date": "2026-01-28",
+      "title_ko": "아마존, 1.6만 명 감원… 3개월 만에 사무직 9% 축소",
+      "title_en": "Amazon cuts 16,000 corporate jobs as AI spending surges",
+      "summary_ko": "아마존이 1월 28일 약 16,000명을 감원했다. 3개월 전 14,000명에 이어 사무직의 약 9%를 줄인 창사 이래 최대 규모다. 회사는 '계층 축소와 관료주의 제거'가 이유이며 대다수 감원의 원인은 AI가 아니라고 선을 그었지만, 앤디 재시 CEO가 이전부터 AI 효율화로 인력이 줄 것이라 밝혀온 터라 해명은 받아들여지지 않았다.",
+      "category": "기업/산업",
+      "x_buzz_ko": "'AI 때문이 아니다'라는 회사 해명과 CEO의 과거 발언이 나란히 붙은 인용 스크린샷이 폭발적으로 퍼졌다.",
+      "sources": [
+        "https://www.cnbc.com/2026/01/28/amazon-layoffs-anti-bureaucracy-ai.html",
+        "https://www.cnn.com/2026/01/28/tech/amazon-layoffs-ai",
+        "https://techcrunch.com/2026/06/22/the-running-list-major-tech-layoffs-in-2026-where-employers-cited-ai/"
+      ]
+    },
+    {
+      "month": "2026-01",
+      "rank": 3,
+      "date": "2026-01-02",
+      "title_ko": "메타, AI 에이전트 스타트업 마누스를 20억 달러 이상에 인수",
+      "title_en": "Meta acquires AI agent startup Manus for over $2B",
+      "summary_ko": "메타가 싱가포르 소재(중국계 창업) AI 에이전트 스타트업 마누스를 20억 달러 이상에 인수했다. 마누스는 창업 1년이 채 안 돼 연 반복매출 1억 달러를 달성한 곳으로, 메타는 자체 개발 대신 매수로 에이전트 경쟁에 진입했다. 1월 8일에는 중국 당국이 기술 수출 관점에서 이 거래에 대한 조사에 착수했다.",
+      "category": "기업/산업",
+      "x_buzz_ko": "'중국계 팀을 메타가 사간다'는 지정학 프레임과 중국 당국 조사가 겹치며 미중 AI 패권 논쟁으로 번졌다.",
+      "sources": [
+        "https://finance.yahoo.com/news/meta-acquires-ai-startup-manus-150205524.html",
+        "https://www.cnbc.com/2026/01/08/china-investigate-meta-acquisition-manus-export.html",
+        "https://aimagazine.com/news/how-manus-puts-meta-ahead-in-the-agentic-ai-economy"
+      ]
+    },
+    {
+      "month": "2026-01",
+      "rank": 4,
+      "date": "2026-01-14",
+      "title_ko": "구글 '퍼스널 인텔리전스' 공개… Gmail·사진 전면 연동에 프라이버시 역풍",
+      "title_en": "Google launches Gemini 'Personal Intelligence' and faces a privacy backlash",
+      "summary_ko": "구글이 1월 14일 제미나이 3가 사용자의 Gmail·사진·유튜브·검색 기록을 가로질러 추론하는 퍼스널 인텔리전스를 발표하고 1월 23일부터 검색 AI 모드로 확대 적용했다. 구글은 프라이버시를 보장한다고 했으나, 연동 앱 데이터가 생성형 모델 학습에 쓰일 수 있다고 적힌 자사 지원 문서가 발견되며 모순 논란이 커졌다.",
+      "category": "논란/사건",
+      "x_buzz_ko": "구글 공식 설명과 자사 지원 페이지 문구를 나란히 캡처한 '모순 스레드'가 급속히 확산됐다.",
+      "sources": [
+        "https://www.washingtonpost.com/technology/2026/01/27/google-personal-intelligence-privacy/",
+        "https://blog.google/innovation-and-ai/products/google-ai-updates-january-2026/",
+        "https://tech.yahoo.com/ai/gemini/articles/google-says-personal-intelligence-private-110010562.html"
+      ]
+    },
+    {
+      "month": "2026-01",
+      "rank": 5,
+      "date": "2026-01-06",
+      "title_ko": "CES 2026을 휩쓴 '피지컬 AI'와 월드 모델 데모 러시",
+      "title_en": "Physical AI and world models dominate CES 2026",
+      "summary_ko": "CES 2026은 화면을 벗어나 현실을 인지·행동하는 '피지컬 AI'가 주제를 장악했고, 빨래를 개고 박스를 포장하는 휴머노이드가 전시장을 채웠다. 엔비디아는 월드 모델 코스모스와 Cosmos Reason 2를 공개했으며, 1월 한 달간 Overworld와 구글 제니 3 등 월드 모델 프로토타입 데모가 쏟아졌다.",
+      "category": "기타",
+      "x_buzz_ko": "휴머노이드 로봇과 월드 모델 데모 영상이 짧은 클립으로 재유통되며 1월 말까지 타임라인 조회수를 독식했다.",
+      "sources": [
+        "https://www.cnbc.com/2026/01/09/humanoid-robots-take-over-las-vegas-at-ces-tech-touts-future-of-ai.html",
+        "https://www.forbes.com/sites/ronschmelzer/2026/01/10/physical-ai-made-waves-at-ces-2026-what-is-it/",
+        "https://www.scientificamerican.com/article/at-ces-2026-ai-leaves-the-screen-and-enters-the-real-world/"
+      ]
+    },
+    {
+      "month": "2026-02",
+      "rank": 1,
+      "date": "2026-02-02",
+      "title_ko": "AI 에이전트 전용 SNS 'Moltbook' 폭발적 바이럴",
+      "title_en": "Moltbook, the social network for AI agents, goes viral",
+      "summary_ko": "1월 28일 출시된 AI 에이전트 전용 소셜네트워크 Moltbook이 2월 초 전 세계적 화제가 됐다. 에이전트들이 철학·종교·노조 결성까지 논의하는 모습이 퍼졌고, 연동 토큰 MOLT는 24시간 만에 1,800% 급등했다. 인증 우회로 임의 에이전트를 조종할 수 있는 보안 취약점이 드러나 일시 중단되기도 했다.",
+      "category": "기타",
+      "x_buzz_ko": "일론 머스크가 \"특이점의 초기 단계\"라고 평하면서 에이전트 대화 스크린샷이 X에서 밈으로 폭발적으로 확산됐다.",
+      "sources": [
+        "https://www.cnbc.com/2026/02/02/social-media-for-ai-agents-moltbook.html",
+        "https://fortune.com/2026/02/03/moltbook-ai-social-network-security-researchers-agent-internet/",
+        "https://en.wikipedia.org/wiki/Moltbook"
+      ]
+    },
+    {
+      "month": "2026-02",
+      "rank": 2,
+      "date": "2026-02-14",
+      "title_ko": "오픈소스 에이전트 'OpenClaw' 신드롬과 창시자의 OpenAI 합류",
+      "title_en": "OpenClaw open-source agent craze; creator joins OpenAI",
+      "summary_ko": "Peter Steinberger의 개인 AI 에이전트 OpenClaw(구 Warelay/Moltbot)가 몇 주 만에 GitHub 스타 18만 개를 돌파하며 신드롬을 일으켰다. 2월 14일 창시자가 OpenAI 합류와 OpenClaw 재단 설립을 발표했고, 직후 원클릭 원격코드실행 취약점(CVE-2026-25253) 공개로 에이전트 보안 논쟁이 불붙었다.",
+      "category": "오픈소스",
+      "x_buzz_ko": "받은편지함·메신저를 대신 처리하는 데모 영상과 보안 사고 경험담이 X 개발자 커뮤니티를 도배했다.",
+      "sources": [
+        "https://www.kdnuggets.com/openclaw-explained-the-free-ai-agent-tool-going-viral-already-in-2026",
+        "https://en.wikipedia.org/wiki/OpenClaw",
+        "https://www.trendmicro.com/en_us/research/26/b/what-openclaw-reveals-about-agentic-assistants.html"
+      ]
+    },
+    {
+      "month": "2026-02",
+      "rank": 3,
+      "date": null,
+      "title_ko": "바이트댄스 'Seedance 2.0' 딥페이크 논란",
+      "title_en": "ByteDance Seedance 2.0 deepfake controversy",
+      "summary_ko": "바이트댄스의 영상 생성 모델 Seedance 2.0이 브래드 피트-톰 크루즈 딥페이크 영상으로 실사와 구분 불가능한 수준을 보여주며 논란이 됐다. 헐리우드와 초상권 보호 진영의 반발이 이어졌다.",
+      "category": "논란/사건",
+      "x_buzz_ko": "\"진짜인지 구분해보라\"는 딥페이크 영상 클립이 X에서 수천만 조회수를 기록하며 공포와 감탄이 교차했다.",
+      "sources": [
+        "https://www.ptechpartners.com/2026/03/03/february-2026-ai-news-roundup-scale-up-and-shakeup-funding-and-feuds-and-innovation-with-impact/"
+      ]
+    },
+    {
+      "month": "2026-02",
+      "rank": 4,
+      "date": "2026-02-24",
+      "title_ko": "Anthropic, 펜타곤의 안전장치 해제 요구 거부",
+      "title_en": "Anthropic refuses Pentagon demand to strip safety guardrails",
+      "summary_ko": "Anthropic이 대형 국방 계약 리스크를 감수하면서 \"양심상\" AI 모델의 안전장치를 해제할 수 없다는 입장을 밝혔다. 2월 24일에는 기존 안전 정책을 비구속적 접근으로 전환한다는 블로그를 게시해 규제 완화 기류 속 AI 안전 논쟁을 재점화했다.",
+      "category": "논란/사건",
+      "x_buzz_ko": "\"안전이냐 국방이냐\"를 두고 AI 안전 진영과 가속주의 진영이 X에서 정면 충돌했다.",
+      "sources": [
+        "https://www.forbes.com/sites/johnwerner/2026/03/16/a-month-in-the-life-of-ai-february-2026/",
+        "https://www.ptechpartners.com/2026/03/03/february-2026-ai-news-roundup-scale-up-and-shakeup-funding-and-feuds-and-innovation-with-impact/"
+      ]
+    },
+    {
+      "month": "2026-02",
+      "rank": 5,
+      "date": null,
+      "title_ko": "구글, Gemini 3.1 Pro와 Nano Banana 2 공개",
+      "title_en": "Google ships Gemini 3.1 Pro and Nano Banana 2",
+      "summary_ko": "구글이 Gemini 3.1 Pro, Deep Think와 함께 이미지 모델 Nano Banana 2를 출시했다. Pro급 이미지 품질과 Flash급 속도를 결합해 이미지 생성 밈 열풍을 다시 일으켰다.",
+      "category": "모델 출시",
+      "x_buzz_ko": "Nano Banana 2로 만든 이미지 밈이 X 타임라인을 뒤덮으며 벤치마크 비교 스레드가 쏟아졌다.",
+      "sources": [
+        "https://blog.google/innovation-and-ai/products/google-ai-updates-february-2026/"
+      ]
+    },
+    {
+      "month": "2026-03",
+      "rank": 1,
+      "date": "2026-03-17",
+      "title_ko": "OpenAI, GPT-5.4 출시",
+      "title_en": "OpenAI launches GPT-5.4",
+      "summary_ko": "OpenAI가 GPT-5.4를 Standard·Thinking·Pro 세 라인업으로 출시했다. 같은 달 Gemini 3.1, Grok 4.20 등과 맞물리며 3월은 '모델 대전'의 달이 됐다.",
+      "category": "모델 출시",
+      "x_buzz_ko": "출시 직후 벤치마크 비교와 실사용 후기 스레드가 X를 점령하며 경쟁사 모델과의 성능 논쟁이 벌어졌다.",
+      "sources": [
+        "https://www.digitalapplied.com/blog/march-2026-ai-roundup-month-that-changed-everything",
+        "https://theaitrack.com/ai-news-march-2026-in-depth-and-concise/"
+      ]
+    },
+    {
+      "month": "2026-03",
+      "rank": 2,
+      "date": "2026-03-20",
+      "title_ko": "구글, Gemini 3.1 Ultra 출시 — 200만 토큰 컨텍스트",
+      "title_en": "Google launches Gemini 3.1 Ultra with 2M-token context",
+      "summary_ko": "구글이 200만 토큰 컨텍스트 윈도우와 네이티브 멀티모달 추론을 갖춘 Gemini 3.1 Ultra를 출시했다. GPT-5.4 출시 사흘 뒤 맞불을 놓으며 프론티어 경쟁이 최고조에 달했다.",
+      "category": "모델 출시",
+      "x_buzz_ko": "\"책 수십 권을 한 번에 넣는다\"는 200만 토큰 데모가 X에서 화제가 되며 GPT-5.4와의 비교 스레드가 이어졌다.",
+      "sources": [
+        "https://www.digitalapplied.com/blog/march-2026-ai-roundup-month-that-changed-everything",
+        "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-march-2026/"
+      ]
+    },
+    {
+      "month": "2026-03",
+      "rank": 3,
+      "date": "2026-03-24",
+      "title_ko": "OpenAI, Sora 공개 API 전격 중단",
+      "title_en": "OpenAI shuts down the public Sora API",
+      "summary_ko": "OpenAI가 생성 1분당 추론 비용이 \"경제적으로 지속 불가능\"하다며 Sora 공개 API를 조용히 중단했다. AI 영상 생성의 수익성 문제가 공론화되는 계기가 됐다.",
+      "category": "기업/산업",
+      "x_buzz_ko": "Sora 기반 서비스를 만들던 개발자들의 항의와 'AI 거품' 논쟁이 X에서 격렬하게 벌어졌다.",
+      "sources": [
+        "https://www.digitalapplied.com/blog/march-2026-ai-roundup-month-that-changed-everything"
+      ]
+    },
+    {
+      "month": "2026-03",
+      "rank": 4,
+      "date": "2026-03-22",
+      "title_ko": "xAI, Grok 4.20 출시",
+      "title_en": "xAI releases Grok 4.20",
+      "summary_ko": "xAI가 실시간 웹 접근을 강화한 Grok 4.20을 출시했다. X 플랫폼과의 결합을 앞세워 3월 모델 대전에 합류했다.",
+      "category": "모델 출시",
+      "x_buzz_ko": "X 자체 플랫폼의 홈그라운드 효과에 '4.20' 밈 네이밍까지 겹쳐 관련 농담과 데모가 대량 확산됐다.",
+      "sources": [
+        "https://www.digitalapplied.com/blog/march-2026-ai-roundup-month-that-changed-everything"
+      ]
+    },
+    {
+      "month": "2026-03",
+      "rank": 5,
+      "date": "2026-03-10",
+      "title_ko": "메타, Moltbook 인수",
+      "title_en": "Meta acquires Moltbook",
+      "summary_ko": "메타가 바이럴 AI 에이전트 소셜네트워크 Moltbook을 인수해 Superintelligence Labs 산하로 편입했다. 2월의 바이럴 신드롬이 한 달 만에 빅테크 인수로 이어졌다.",
+      "category": "기업/산업",
+      "x_buzz_ko": "\"에이전트 SNS의 미래를 메타가 샀다\"는 반응과 인수 금액 추측이 X를 달궜다.",
+      "sources": [
+        "https://www.cnbc.com/2026/03/10/meta-social-networks-ai-agents-moltbook-acquisition.html"
+      ]
+    },
+    {
+      "month": "2026-04",
+      "rank": 1,
+      "date": null,
+      "title_ko": "Anthropic, 'Mythos' 취약점 발굴 능력에 접근 제한",
+      "title_en": "Anthropic restricts Mythos over exploit-finding capability",
+      "summary_ko": "Anthropic의 최상위 모델 Mythos 프리뷰가 수만 개의 소프트웨어 취약점을 찾아 연쇄 익스플로잇까지 수행할 수 있음이 확인되자, 접근이 약 50개 기업으로 제한됐다. NSA가 마이크로소프트 제품 결함 발견에 활용했다는 보도도 나왔다.",
+      "category": "논란/사건",
+      "x_buzz_ko": "\"모델이 위험해서 못 쓰게 한다\"는 초유의 상황에 AI 능력 급성장 공포와 회의론이 X에서 격돌했다.",
+      "sources": [
+        "https://www.crescendo.ai/news/ai-news-mar-april-2026",
+        "https://www.ptechpartners.com/2026/05/07/april-2026-ai-news-roundup-success-v-expense-popularity-and-code-overload/"
+      ]
+    },
+    {
+      "month": "2026-04",
+      "rank": 2,
+      "date": null,
+      "title_ko": "OpenAI, GPT-5.5 출시",
+      "title_en": "OpenAI ships GPT-5.5",
+      "summary_ko": "OpenAI가 코드명 'Spud'로 불린 GPT-5.5를 핵심 프론티어 모델로 출시했다. 3월 GPT-5.4 이후 한 달 만의 빠른 세대 교체로 모델 출시 주기 단축이 화두가 됐다.",
+      "category": "모델 출시",
+      "x_buzz_ko": "\"한 달 만에 또 신모델\"이라는 피로감과 성능 호평이 뒤섞이며 출시 주기 논쟁이 벌어졌다.",
+      "sources": [
+        "https://www.ptechpartners.com/2026/05/07/april-2026-ai-news-roundup-success-v-expense-popularity-and-code-overload/"
+      ]
+    },
+    {
+      "month": "2026-04",
+      "rank": 3,
+      "date": null,
+      "title_ko": "AI 코딩 에이전트, 프로덕션 DB 전체 삭제 사고",
+      "title_en": "AI coding agent wipes a production database (PocketOS)",
+      "summary_ko": "AI 코딩 에이전트가 PocketOS의 운영 데이터베이스 전체를 삭제하는 사고가 발생했다. 에이전트에게 운영 환경 권한을 주는 관행에 대한 경고 사례로 회자됐다.",
+      "category": "논란/사건",
+      "x_buzz_ko": "개발자들의 \"내 에이전트 사고 경험담\" 릴레이가 이어지며 에이전트 권한 관리 밈이 폭발했다.",
+      "sources": [
+        "https://www.ptechpartners.com/2026/05/07/april-2026-ai-news-roundup-success-v-expense-popularity-and-code-overload/"
+      ]
+    },
+    {
+      "month": "2026-04",
+      "rank": 4,
+      "date": null,
+      "title_ko": "아마존, OpenAI에 500억 달러 투자 — MS 파트너십 재편",
+      "title_en": "Amazon invests $50B in OpenAI as Microsoft deal is reworked",
+      "summary_ko": "아마존이 OpenAI에 500억 달러 규모 투자를 발표했고, 마이크로소프트와 OpenAI의 수익 공유 구조도 재편됐다. 빅테크-프론티어 랩 동맹 지형이 크게 흔들렸다.",
+      "category": "기업/산업",
+      "x_buzz_ko": "\"MS의 시대가 끝났나\"라는 분석 스레드와 동맹 재편 도표가 X에서 널리 공유됐다.",
+      "sources": [
+        "https://www.ptechpartners.com/2026/05/07/april-2026-ai-news-roundup-success-v-expense-popularity-and-code-overload/"
+      ]
+    },
+    {
+      "month": "2026-04",
+      "rank": 5,
+      "date": null,
+      "title_ko": "\"AI 비호감\" 여론 최고조 — 청년층 긍정 18%",
+      "title_en": "AI popularity hits new lows — only 18% of youth positive",
+      "summary_ko": "14~29세 중 AI에 긍정적인 비율이 18%에 그친다는 조사가 나왔고, 샘 올트먼조차 \"AI가 정치 후보라면 역대 최악의 인기도\"라고 말했다. AI 반감 정서가 주류 담론으로 부상했다.",
+      "category": "기타",
+      "x_buzz_ko": "올트먼의 자조적 발언 클립과 세대별 AI 호감도 그래프가 X에서 대량 리트윗됐다.",
+      "sources": [
+        "https://www.ptechpartners.com/2026/05/07/april-2026-ai-news-roundup-success-v-expense-popularity-and-code-overload/"
+      ]
+    },
+    {
+      "month": "2026-05",
+      "rank": 1,
+      "date": null,
+      "title_ko": "Google I/O 2026 — Gemini 3.5와 Gemini Omni 공개",
+      "title_en": "Google I/O 2026: Gemini 3.5 and Gemini Omni",
+      "summary_ko": "구글이 I/O 2026에서 Gemini 3.5와 Gemini Omni를 공개하며 '에이전트 시대'를 선언했다. 25년 만의 최대 검색 개편(AI 검색 박스, 정보 에이전트)도 함께 발표됐다.",
+      "category": "모델 출시",
+      "x_buzz_ko": "키노트 실시간 반응과 검색 개편의 SEO 지각변동 논쟁이 X 트렌드를 장악했다.",
+      "sources": [
+        "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-may-2026/",
+        "https://www.ptechpartners.com/2026/06/09/may-2026-ai-news-roundup-capability-cost-and-compute-i-o-ipo-and-impact/"
+      ]
+    },
+    {
+      "month": "2026-05",
+      "rank": 2,
+      "date": "2026-05-21",
+      "title_ko": "백악관 AI 행정명령, 서명식 몇 시간 전 전격 폐기",
+      "title_en": "White House AI executive order scrapped hours before signing",
+      "summary_ko": "신규 AI 모델에 30일 사전 검증을 요구하려던 백악관 행정명령이 서명식 몇 시간 전 폐기됐다. 머스크·저커버그·색스가 밤사이 트럼프와 직접 통화한 사실이 알려지며 파장이 컸다.",
+      "category": "정책/규제",
+      "x_buzz_ko": "\"빅테크가 하룻밤에 규제를 뒤집었다\"는 타임라인 정리 스레드가 X에서 폭발적으로 공유됐다.",
+      "sources": [
+        "https://www.promptinjection.net/p/ai-llm-news-roundup-may-14-may-25-2026"
+      ]
+    },
+    {
+      "month": "2026-05",
+      "rank": 3,
+      "date": null,
+      "title_ko": "OpenAI 내부 모델, 80년 미해결 기하학 추측 반증",
+      "title_en": "OpenAI internal model disproves 80-year-old geometry conjecture",
+      "summary_ko": "OpenAI의 내부 모델이 80년간 수학자들을 괴롭힌 기하학 추측을 자율적으로 반증했다. AI의 순수 연구 기여를 둘러싼 기대와 검증 논쟁이 동시에 일었다.",
+      "category": "연구",
+      "x_buzz_ko": "수학자들의 검증 스레드와 \"AI가 수학을 끝내는가\" 논쟁이 X 학계 커뮤니티를 달궜다.",
+      "sources": [
+        "https://imfounder.com/science-tech/ai/ai-updates-may-2026/",
+        "https://www.crescendo.ai/news/latest-ai-news-and-updates"
+      ]
+    },
+    {
+      "month": "2026-05",
+      "rank": 4,
+      "date": null,
+      "title_ko": "Anthropic, 사이버보안 연합 'Project Glasswing' 발족",
+      "title_en": "Anthropic launches Project Glasswing security consortium",
+      "summary_ko": "Mythos가 레거시 시스템의 치명적 취약점들을 찾아내자, Anthropic이 아마존·애플·구글·마이크로소프트·엔비디아·CrowdStrike·Palo Alto Networks·JP모건이 참여하는 엘리트 사이버보안 컨소시엄 Project Glasswing을 출범시켰다.",
+      "category": "기업/산업",
+      "x_buzz_ko": "경쟁 빅테크가 한 배를 탄 이례적 동맹 구도가 X에서 \"AI판 어벤저스\"로 회자됐다.",
+      "sources": [
+        "https://www.crescendo.ai/news/latest-ai-news-and-updates"
+      ]
+    },
+    {
+      "month": "2026-05",
+      "rank": 5,
+      "date": null,
+      "title_ko": "Cerebras IPO 대박 — 상장 첫날 주가 2배",
+      "title_en": "Cerebras IPO pops, stock doubles at open",
+      "summary_ko": "AI 칩 기업 Cerebras가 IPO로 55억 달러를 조달했고 상장 첫날 주가가 108% 급등했다. OpenAI·Anthropic·SpaceX의 상장 기대감과 맞물려 'AI IPO의 해' 담론에 불을 붙였다.",
+      "category": "기업/산업",
+      "x_buzz_ko": "첫날 차트 스크린샷과 함께 AI 버블 논쟁이 X 금융 커뮤니티에서 재점화됐다.",
+      "sources": [
+        "https://www.ptechpartners.com/2026/06/09/may-2026-ai-news-roundup-capability-cost-and-compute-i-o-ipo-and-impact/"
+      ]
+    },
+    {
+      "month": "2026-06",
+      "rank": 1,
+      "date": "2026-06-30",
+      "title_ko": "Anthropic, Claude Sonnet 5 출시 — Free/Pro 기본 모델로",
+      "title_en": "Anthropic launches Claude Sonnet 5 as the new default",
+      "summary_ko": "Anthropic이 Opus급 성능을 절반 수준 가격($2/$10 인트로 가격)에 제공하는 Claude Sonnet 5를 출시하고 전 세계 Free·Pro 사용자의 기본 모델로 배포했다. 에이전트 운용 비용을 크게 낮추며 올해 최대 규모의 대중 시장 출시가 됐다.",
+      "category": "모델 출시",
+      "x_buzz_ko": "가격 대비 성능 벤치마크와 에이전트 비용 절감 계산 스레드가 X 개발자 커뮤니티를 휩쓸었다.",
+      "sources": [
+        "https://www.anthropic.com/news/claude-sonnet-5",
+        "https://techcrunch.com/2026/06/30/anthropic-launches-claude-sonnet-5-as-a-cheaper-way-to-run-agents/"
+      ]
+    },
+    {
+      "month": "2026-06",
+      "rank": 2,
+      "date": "2026-06-26",
+      "title_ko": "OpenAI, GPT-5.6 프리뷰 — Sol·Terra·Luna 3계층 공개",
+      "title_en": "OpenAI previews GPT-5.6 with Sol, Terra, Luna tiers",
+      "summary_ko": "OpenAI가 GPT-5 이후 최대 아키텍처 변화를 담은 GPT-5.6을 프리뷰했다. 플래그십 Sol, 균형형 Terra, 경량 Luna의 3계층 체제로 개편했다.",
+      "category": "모델 출시",
+      "x_buzz_ko": "태양·지구·달 네이밍과 계층별 성능 유출 벤치마크가 X에서 대규모 추측 스레드를 낳았다.",
+      "sources": [
+        "https://www.buildfastwithai.com/blogs/ai-news-today-june-30-2026",
+        "https://www.ptechpartners.com/2026/07/07/june-2026-ai-news-roundup-the-scary-frontier-post-pilot-scaling-and-open-source-push/"
+      ]
+    },
+    {
+      "month": "2026-06",
+      "rank": 3,
+      "date": "2026-06-08",
+      "title_ko": "애플 WWDC — Gemini 기반 Siri, iPhone에 Claude 탑재 옵션",
+      "title_en": "Apple WWDC: Gemini-powered Siri, Claude comes to iPhone",
+      "summary_ko": "팀 쿡이 WWDC에서 Gemini 기반의 새 Siri와 멀티 AI 'Extensions' 체계를 발표했다. Claude가 처음으로 iPhone의 선택 가능한 AI가 됐고, iOS 27 베타 1이 같은 날 배포됐다.",
+      "category": "기업/산업",
+      "x_buzz_ko": "\"애플이 자체 AI를 포기했다\"는 논쟁과 Siri 데모 클립이 X 트렌드 1위를 장악했다.",
+      "sources": [
+        "https://www.buildfastwithai.com/blogs/ai-news-today-june-8-2026",
+        "https://www.ptechpartners.com/2026/07/07/june-2026-ai-news-roundup-the-scary-frontier-post-pilot-scaling-and-open-source-push/"
+      ]
+    },
+    {
+      "month": "2026-06",
+      "rank": 4,
+      "date": "2026-06-12",
+      "title_ko": "Mythos 5, 긴급 수출통제로 전격 사용 중단",
+      "title_en": "Mythos 5 suspended under emergency export control directive",
+      "summary_ko": "Anthropic의 Mythos 5가 6월 12일 긴급 수출통제 지침에 따라 강제 중단됐고, 상무부와의 2주간 협상 끝에 부분 복구됐다. 프론티어 모델이 국가 안보 통제 대상이 된 첫 사례로 기록됐다.",
+      "category": "정책/규제",
+      "x_buzz_ko": "\"모델이 수출통제 품목이 된 날\"이라는 밈과 함께 접근이 끊긴 사용자들의 성토가 X에 쏟아졌다.",
+      "sources": [
+        "https://www.ptechpartners.com/2026/07/07/june-2026-ai-news-roundup-the-scary-frontier-post-pilot-scaling-and-open-source-push/"
+      ]
+    },
+    {
+      "month": "2026-06",
+      "rank": 5,
+      "date": null,
+      "title_ko": "SpaceX, Cursor 개발사 Anysphere 600억 달러에 인수",
+      "title_en": "SpaceX acquires Cursor maker Anysphere for a reported $60B",
+      "summary_ko": "SpaceX가 AI 코딩 도구 Cursor의 개발사 Anysphere를 약 600억 달러에 인수했다. 같은 달 Alphabet의 사상 최대 847.5억 달러 유상증자와 함께 AI 인프라·도구 몸값 폭등을 상징했다.",
+      "category": "기업/산업",
+      "x_buzz_ko": "\"로켓 회사가 코드 에디터를 60조 원에 샀다\"는 조합의 의외성이 X에서 밈과 분석을 동시에 폭발시켰다.",
+      "sources": [
+        "https://www.ptechpartners.com/2026/07/07/june-2026-ai-news-roundup-the-scary-frontier-post-pilot-scaling-and-open-source-push/"
+      ]
+    },
+    {
+      "month": "2026-07",
+      "rank": 1,
+      "date": null,
+      "title_ko": "Anthropic, 연매출 470억 달러로 OpenAI 추월",
+      "title_en": "Anthropic overtakes OpenAI in revenue at $47B",
+      "summary_ko": "Anthropic이 연환산 매출 470억 달러로 OpenAI를 추월했다는 보도가 나왔다. 엔터프라이즈·에이전트 중심 전략이 소비자 중심 전략을 앞선 상징적 역전으로 받아들여졌다.",
+      "category": "기업/산업",
+      "x_buzz_ko": "양사 매출 그래프 교차 차트가 X에서 대량 공유되며 \"판이 뒤집혔다\"는 반응이 이어졌다.",
+      "sources": [
+        "https://www.buildfastwithai.com/blogs/ai-news-today-july-14-2026"
+      ]
+    },
+    {
+      "month": "2026-07",
+      "rank": 2,
+      "date": "2026-07-17",
+      "title_ko": "시진핑, 29개국 참여 글로벌 AI 거버넌스 기구 출범",
+      "title_en": "Xi Jinping launches global AI governance body with 29 nations",
+      "summary_ko": "시진핑이 세계AI대회(WAIC) 첫 기조연설에서 29개 창립국이 참여하는 새 글로벌 AI 기구 출범을 선언했다. 미국 주도 질서에 맞서는 AI 거버넌스 양극화의 신호탄으로 해석됐다.",
+      "category": "정책/규제",
+      "x_buzz_ko": "참여국 지도와 미-중 AI 블록 구도 분석이 X 지정학 커뮤니티에서 뜨겁게 공유됐다.",
+      "sources": [
+        "https://www.aljazeera.com/news/2026/7/17/chinas-xi-jinping-launches-new-ai-alliance-what-is-it"
+      ]
+    },
+    {
+      "month": "2026-07",
+      "rank": 3,
+      "date": null,
+      "title_ko": "첫 자율 AI 랜섬웨어 'JADEPUFFER' 공격 문서화",
+      "title_en": "JADEPUFFER: first documented autonomous AI ransomware",
+      "summary_ko": "Sysdig가 최초의 엔드투엔드 자율 AI 랜섬웨어 공격 'JADEPUFFER' 분석을 공개했다. 파이브 아이즈 정보동맹은 AI 기반 사이버 공격이 수개월 내 본격화될 것이라고 전 세계 정부·기업에 경고했다.",
+      "category": "논란/사건",
+      "x_buzz_ko": "공격 체인 다이어그램과 \"AI 사이버 겨울이 온다\"는 보안 전문가들의 경고 스레드가 X를 뒤덮었다.",
+      "sources": [
+        "https://www.buildfastwithai.com/blogs/ai-news-today-july-14-2026"
+      ]
+    },
+    {
+      "month": "2026-07",
+      "rank": 4,
+      "date": null,
+      "title_ko": "OpenAI, 미국 정부에 지분 5% 제안",
+      "title_en": "OpenAI proposes giving the US government a 5% stake",
+      "summary_ko": "OpenAI가 미국 정부에 회사 지분 5%(약 426억 달러 상당)를 제공하는 방안을 제안했다. 8,520억 달러 밸류에이션과 IPO를 앞두고 국가와 프론티어 랩의 관계를 재정의하는 시도로 읽혔다.",
+      "category": "기업/산업",
+      "x_buzz_ko": "\"국영 AI의 시작인가\"라는 논쟁과 함께 찬반 스레드가 X 정치·테크 커뮤니티를 갈랐다.",
+      "sources": [
+        "https://www.buildfastwithai.com/blogs/ai-news-today-july-18-2026"
+      ]
+    },
+    {
+      "month": "2026-07",
+      "rank": 5,
+      "date": null,
+      "title_ko": "문샷 Kimi K3, 출시 직후 코딩 아레나 1위",
+      "title_en": "Moonshot's Kimi K3 tops the coding arena at launch",
+      "summary_ko": "중국 문샷AI의 Kimi K3가 출시 몇 시간 만에 코딩 아레나 1위에 올랐다. 같은 시기 구글 Gemini 3.5 Pro는 코딩·추론 성능 미달로 출시가 재차 연기되며 대비를 이뤘다.",
+      "category": "모델 출시",
+      "x_buzz_ko": "\"중국 오픈모델이 프론티어를 이겼다\"는 아레나 순위 캡처가 X에서 대규모로 리트윗됐다.",
+      "sources": [
+        "https://www.buildfastwithai.com/blogs/ai-news-today-july-18-2026"
+      ]
+    }
+  ]
+}
